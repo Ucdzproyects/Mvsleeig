@@ -38,6 +38,17 @@ def puntuar_logica(texto, idioma):
     total = sum(freqs.get(c, 0) for c in texto)
     return round(total / max(len(texto), 1), 2)
 
+def gronsfeld(texto, clave, alfabeto, encriptar=False):
+    """Cifrado Gronsfeld (variante numerica de Vigenere usando digitos como clave)."""
+    n = len(alfabeto)
+    mapa = MAPA_ALFAS[alfabeto]
+    digitos = [int(ch) for ch in str(clave) if ch.isdigit()]
+    if not digitos:
+        digitos = [mapa[ch] % 10 for ch in clave if ch in mapa] or [3, 8, 5, 7]
+    lk = len(digitos)
+    signo = 1 if encriptar else -1
+    return "".join(alfabeto[(mapa[c] + signo * digitos[i % lk]) % n] for i, c in enumerate(texto))
+
 def vigenere(texto, clave, alfabeto, encriptar=False):
     n = len(alfabeto)
     mapa = MAPA_ALFAS[alfabeto]
@@ -281,7 +292,7 @@ def mostrar_ayuda():
 USO GENERAL:
   mvsleeig <texto | k4> <metodo> [clave] [idioma: es | en] [-cantidad] [opciones]
 
-1. CIFRADOS INDIVIDUALES (11 algoritmos disponibles):
+1. CIFRADOS INDIVIDUALES (12 algoritmos disponibles):
    - vigenere      : Sustitución polialfabética clásica.
    - autokey       : Cifrado autoclave (usa el propio texto claro como clave).
    - quagmire      : Variante Quagmire III con el alfabeto de Kryptos.
@@ -293,6 +304,7 @@ USO GENERAL:
    - bifid         : Rejilla 5x5 + fraccionamiento de coordenadas (Delastelle).
    - porta         : 13 alfabetos partidos recíprocos (Della Porta).
    - enigma        : Simulador Enigma M3 (Rotores I, II, III + Reflector UKW-B).
+   - gronsfeld     : Sustitución polialfabética numérica (Vigenère con clave de dígitos).
 
 2. MODOS DE ATAQUE AUTOMÁTICO Y LABORATORIOS ESPECIALES:
    - supercombo    : Prueba combinaciones encadenadas de hasta 2 capas (con --dic) o 4 capas.
@@ -428,7 +440,7 @@ def main():
 
     alfabeto = ALFA_ES if idioma == "es" else ALFA_EN
     texto = limpiar(texto_crudo, alfabeto)
-    clave = limpiar(clave_raw, alfabeto) or "K"
+    clave = clave_raw if (metodo == "gronsfeld" or "gronsfeld" in metodo) else (limpiar(clave_raw, alfabeto) or "K")
 
     herramientas = {
         "VIG": vigenere,
@@ -441,12 +453,14 @@ def main():
         "HILL": hill,
         "BIFID": bifid,
         "PORTA": porta,
-        "ENIGMA": enigma
+        "ENIGMA": enigma,
+        "GRONS": gronsfeld
     }
     mapa_alias = {
         "vigenere": "VIG", "autokey": "AUTO", "quagmire": "QUAG", "cesar": "CES",
         "atbash": "ATB", "transposicion": "TRAN", "playfair": "PLAY", "hill": "HILL",
-        "bifid": "BIFID", "porta": "PORTA", "enigma": "ENIGMA"
+        "bifid": "BIFID", "porta": "PORTA", "enigma": "ENIGMA",
+        "gronsfeld": "GRONS"
     }
 
     if modo_enc:
