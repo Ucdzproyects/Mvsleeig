@@ -81,13 +81,13 @@ def _procesar_lote_claves(lote_claves):
                     txt = _G_HERR[paso](txt, clave, _G_ALFA)
                 pals = detectar_palabras(txt, _G_DICC, 4)
                 if len(pals) >= 2:
-                    sc = round(_G_PUNT(txt, _G_IDIOMA) + sum(len(p) * 4 for p in pals), 2)
+                    sc = round(_G_PUNT(txt, _G_IDIOMA) + sum(len(p) ** 2 for p in pals), 2)
                     hallazgos.append((sc, txt, f"[{clave}] " + " -> ".join(ruta), pals))
         elif _G_METODO in _G_HERR:
             txt = _G_HERR[_G_METODO](_G_TEXTO, clave, _G_ALFA)
             pals = detectar_palabras(txt, _G_DICC, 4)
             if len(pals) >= 2:
-                sc = round(_G_PUNT(txt, _G_IDIOMA) + sum(len(p) * 4 for p in pals), 2)
+                sc = round(_G_PUNT(txt, _G_IDIOMA) + sum(len(p) ** 2 for p in pals), 2)
                 hallazgos.append((sc, txt, f"[{clave}] {_G_METODO}", pals))
     return hallazgos
 
@@ -126,7 +126,7 @@ def ejecutar_325_rutas(texto, clave, alfabeto, herramientas, puntuar_fn, idioma,
             for paso in ruta:
                 texto_actual = herramientas[paso](texto_actual, clave, alfabeto)
             palabras_reales = detectar_palabras(texto_actual, diccionario, min_len)
-            bonus_dicc = sum(len(p) * 4 for p in palabras_reales)
+            bonus_dicc = sum(len(p) ** 2 for p in palabras_reales)
             score = round(puntuar_fn(texto_actual, idioma) + bonus_dicc, 2)
             etiqueta = f"[{clave}] " + " -> ".join(ruta)
             resultados.append((score, texto_actual, etiqueta, palabras_reales))
@@ -199,7 +199,7 @@ def _resolver_hill_algebraico(texto, puntuar_fn, dicc):
                 salida.append(alfa[(ic * v1 + id_v * v2) % 26])
             desc = "".join(salida)
             pals = detectar_palabras(desc, dicc, min_len=4)
-            sc = round(puntuar_fn(desc, "en") + sum(len(p) * 4 for p in pals), 2)
+            sc = round(puntuar_fn(desc, "en") + sum(len(p) ** 2 for p in pals), 2)
             extra.append((sc, desc, f"Hill Algebraico [{cla[i:i+4]}->{cif[i:i+4]}]", pals))
     return extra
 
@@ -214,12 +214,12 @@ def ejecutar_k4_crib(texto, puntuar_fn, hill_fn=None, playfair_fn=None):
         if playfair_fn:
             res_pf = playfair_fn(texto, ck, alfa_en)
             pals_pf = detectar_palabras(res_pf, diccionario, min_len=4)
-            sc_pf = round(puntuar_fn(res_pf, "en") + sum(len(p) * 4 for p in pals_pf), 2)
+            sc_pf = round(puntuar_fn(res_pf, "en") + sum(len(p) ** 2 for p in pals_pf), 2)
             resultados.append((sc_pf, res_pf, f"Playfair K4 [{ck}]", pals_pf))
         if hill_fn:
             res_hl = hill_fn(texto, ck, alfa_en)
             pals_hl = detectar_palabras(res_hl, diccionario, min_len=4)
-            sc_hl = round(puntuar_fn(res_hl, "en") + sum(len(p) * 4 for p in pals_hl), 2)
+            sc_hl = round(puntuar_fn(res_hl, "en") + sum(len(p) ** 2 for p in pals_hl), 2)
             resultados.append((sc_hl, res_hl, f"Hill 2x2 K4 [{ck}]", pals_hl))
 
     cola_pista1 = texto[34:]
@@ -227,12 +227,12 @@ def ejecutar_k4_crib(texto, puntuar_fn, hill_fn=None, playfair_fn=None):
     for nombre_alfa, alfa in [("EN", alfa_en), ("KRYPTOS", alfa_kr)]:
         prop1 = _autokey_propagar(cola_pista1, "EASTNORTHEAST", alfa)
         pals1 = detectar_palabras(prop1, diccionario, min_len=4)
-        sc1 = round(puntuar_fn(prop1, "en") + sum(len(p) * 4 for p in pals1), 2)
+        sc1 = round(puntuar_fn(prop1, "en") + sum(len(p) ** 2 for p in pals1), 2)
         resultados.append((sc1, f"[EASTNORTHEAST]->{prop1}", f"Autokey Semilla EASTNORTHEAST ({nombre_alfa})", pals1))
 
         prop2 = _autokey_propagar(cola_pista2, "BERLINCLOCK", alfa)
         pals2 = detectar_palabras(prop2, diccionario, min_len=4)
-        sc2 = round(puntuar_fn(prop2, "en") + sum(len(p) * 4 for p in pals2), 2)
+        sc2 = round(puntuar_fn(prop2, "en") + sum(len(p) ** 2 for p in pals2), 2)
         resultados.append((sc2, f"[BERLINCLOCK]->{prop2}", f"Autokey Semilla BERLINCLOCK ({nombre_alfa})", pals2))
 
     resultados.extend(_resolver_hill_algebraico(texto, puntuar_fn, diccionario))
@@ -308,7 +308,7 @@ def ejecutar_cicada29(texto, puntuar_fn):
         for modo_ak, nombre_m in [(False, "Vigenere Mod29"), (True, "Autokey Mod29")]:
             desc = _vig_mod29(tokens_c, tk, autokey=modo_ak)
             pals = detectar_palabras(desc, dicc, min_len=4)
-            sc = round(puntuar_fn(desc, "en") + sum(len(p) * 4 for p in pals), 2)
+            sc = round(puntuar_fn(desc, "en") + sum(len(p) ** 2 for p in pals), 2)
             resultados.append((sc, desc, f"Cicada29 [{cl}] ({nombre_m})", pals))
 
     # 2. Ataques con secuencias de números primos (desplazamiento primo directo y primo - 1)
@@ -358,7 +358,7 @@ def _procesar_lote_cicada29(lote_claves):
             desc = _vig_mod29(_G_TOKENS_C, tk, autokey=modo_ak)
             pals = detectar_palabras(desc, _G_DICC, 4)
             if len(pals) >= 2:
-                sc = round(_G_PUNT(desc, "en") + sum(len(p) * 4 for p in pals), 2)
+                sc = round(_G_PUNT(desc, "en") + sum(len(p) ** 2 for p in pals), 2)
                 hallazgos.append((sc, desc, f"Cicada29 [{cl}] ({etiqueta_m})", pals))
     return hallazgos
 
@@ -417,7 +417,7 @@ def ejecutar_running_key(texto, puntuar_fn):
                     pals = detectar_palabras(desc, dicc, min_len=4)
                     bonus = sum(100.0 for p in ["EAST", "NORTHEAST", "BERLIN", "CLOCK"] if p in desc)
                     if len(pals) >= 2 or bonus > 0:
-                        sc = round(puntuar_fn(desc, "en") + sum(len(p) * 4 for p in pals) + bonus, 2)
+                        sc = round(puntuar_fn(desc, "en") + sum(len(p) ** 2 for p in pals) + bonus, 2)
                         resultados.append((sc, desc, f"RK [{nombre_libro} | {modo_b} +{offset}] ({nombre_a})", pals))
     return resultados
 
@@ -443,7 +443,7 @@ def ejecutar_coordenadas_k2(texto, puntuar_fn):
                 desc = "".join(alfa[(mapa[texto[i]] + signo * nums[i % len(nums)]) % 26] for i in range(n))
                 pals = detectar_palabras(desc, dicc, min_len=4)
                 bonus = sum(100.0 for p in ["EAST", "NORTHEAST", "BERLIN", "CLOCK"] if p in desc)
-                sc = round(puntuar_fn(desc, "en") + sum(len(p) * 4 for p in pals) + bonus, 2)
+                sc = round(puntuar_fn(desc, "en") + sum(len(p) ** 2 for p in pals) + bonus, 2)
                 resultados.append((sc, desc, f"ObjetoEnterrado [{nombre_seq} | {etiq_s}] ({nombre_a})", pals))
 
     # Tambien probamos lectura por saltos usando los numeros de las coordenadas (38, 57, 77, 44, 65)
@@ -451,7 +451,7 @@ def ejecutar_coordenadas_k2(texto, puntuar_fn):
         reord = "".join(texto[(i * salto) % n] for i in range(n))
         pals = detectar_palabras(reord, dicc, min_len=4)
         bonus = sum(100.0 for p in ["EAST", "NORTHEAST", "BERLIN", "CLOCK"] if p in reord)
-        sc = round(puntuar_fn(reord, "en") + sum(len(p) * 4 for p in pals) + bonus, 2)
+        sc = round(puntuar_fn(reord, "en") + sum(len(p) ** 2 for p in pals) + bonus, 2)
         resultados.append((sc, reord, f"ObjetoEnterrado Salto Modular ({salto} mod 97)", pals))
 
     return resultados
