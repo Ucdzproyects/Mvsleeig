@@ -69,9 +69,12 @@ def _procesar_lote_claves(lote_claves):
     if _G_METODO == "supercombo":
         for largo in (1, 2):
             rutas_2.extend(itertools.permutations(nombres, largo))
+    elif _G_METODO == "supercombo3":
+        sub = [k for k in ["ENIGMA", "PORTA", "BIFID", "VIG", "TRAN", "PLAY"] if k in nombres]
+        rutas_2.extend(itertools.permutations(sub, 3))
 
     for clave in lote_claves:
-        if _G_METODO == "supercombo":
+        if _G_METODO in ("supercombo", "supercombo3"):
             for ruta in rutas_2:
                 txt = _G_TEXTO
                 for paso in ruta:

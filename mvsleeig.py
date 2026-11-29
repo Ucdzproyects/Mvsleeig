@@ -273,9 +273,9 @@ def ejecutar_mutacion_genetica(texto, clave_base, alfabeto, herramientas, puntua
 
 
 def mostrar_ayuda():
-    texto_ayuda = '''
+    texto_ayuda = """
 ===============================================================================================
-  MVSLEIG v4.0 — SUITE DE CRIPTOANÁLISIS Y CIFRADO MULTICAPA
+  MVSLEEIG v4.5 — SUITE COMPLETA DE CRIPTOANÁLISIS Y CIFRADO MULTICAPA
 ===============================================================================================
 
 USO GENERAL:
@@ -294,40 +294,47 @@ USO GENERAL:
    - porta         : 13 alfabetos partidos recíprocos (Della Porta).
    - enigma        : Simulador Enigma M3 (Rotores I, II, III + Reflector UKW-B).
 
-2. MODOS DE ATAQUE AUTOMÁTICO Y LABORATORIO K4:
-   - supercombo    : Prueba combinaciones encadenadas de los métodos automáticamente.
+2. MODOS DE ATAQUE AUTOMÁTICO Y LABORATORIOS ESPECIALES:
+   - supercombo    : Prueba combinaciones encadenadas de hasta 2 capas (con --dic) o 4 capas.
+   - supercombo3   : Ataque multinúcleo especializado en 3 CAPAS ENCADENADAS (ENIGMA/PORTA/BIFID/VIG/TRAN/PLAY).
    - ataque_masivo : Barre la lista de 50 claves históricas de Kryptos (/etc/mvsleeig/claves.txt).
    - k4_crib       : Laboratorio especial para K4 (ingeniería inversa con EASTNORTHEAST y BERLINCLOCK).
-   - auto_k4       : Ataque híbrido automático (--dic + --mutar) enfocado en BIFID, PORTA, ENIGMA, QUAG, VIG y TRAN.
-   - cicada29      : Laboratorio Gematria Primus (29 runas + números primos) para páginas de Cicada 3301.
+   - auto_k4       : Ataque híbrido automático (--dic + --mutar) sobre K4 con BIFID, PORTA, ENIGMA, QUAG, VIG y TRAN.
+   - cicada29      : Laboratorio Gematria Primus (29 runas Futhark, números primos y totiente de Euler).
+   - moderno       : Pelador de Base64/Hex/Binario + Fuerza bruta XOR (256 bytes y Cicada Mod 29).
 
 3. OPCIONES ESPECIALES (FLAGS):
    - --dic         : Fuerza bruta multinúcleo usando el diccionario completo del idioma (es/en).
    - --mutar       : Refinador genético (muta letras vecinas de un "casi acierto" hasta dar con la clave).
-   - --encriptar   : Cifra un mensaje en 1 o varias capas separadas por comas.
+   - --encriptar   : Cifra un mensaje en 1 o varias capas separadas por comas (ej. bifid,porta,enigma).
+   - --moderno     : Activa el modo de decodificación moderna y ataque XOR.
+   - --backup      : Regenera el PDF completo y el paquete ZIP en ~/mvsleeig_backup/.
    - --help / -h   : Muestra este manual completo.
-   - --backup      : Genera copia de seguridad actualizada en PDF y ZIP (~/mvsleeig_backup/).
-   - --moderno     : Pelador de Base64/Hex/Binario + Fuerza bruta XOR (256 bytes y Cicada Mod 29).
 
 4. EJEMPLOS RÁPIDOS DE USO:
    - Descifrar con clave conocida:
      mvsleeig MVSLEEIG vigenere ANAS en -5
 
-   - Atacar un texto desconocido con tus 8 núcleos y diccionario en español:
+   - Atacar un cifrado de 2 capas a ciegas en español:
      mvsleeig XLUMIYJTIZWYHCOLQNGYLEWQ supercombo --dic es -5
 
-   - Refinar un "casi acierto" (mutación genética alrededor de ANATA):
+   - Atacar un cifrado militar de 3 CAPAS a ciegas en español:
+     mvsleeig IBXHPKNBYURGRCKYVOZMLFYEUHIYAO supercombo3 --dic es -5
+
+   - Refinar un "casi acierto" (mutación genética):
      mvsleeig XLUMIYJTIZWYHCOLQNGYLEWQ supercombo ANATA es --mutar -5
 
-   - Encriptar un mensaje con doble capa (Bifid -> Enigma):
-     mvsleeig HOLAMUNDOESTOESUNSECRETO bifid,enigma ANAS es --encriptar
+   - Encriptar un mensaje con triple capa (Bifid -> Porta -> Enigma):
+     mvsleeig ELTESOROESTAOCULTOBAJOLATIERRA bifid,porta,enigma SOMBRA es --encriptar
 
-   - Ejecutar el laboratorio especial sobre Kryptos K4:
-     mvsleeig k4 k4_crib -15
+   - Atacar Kryptos K4 (híbrido automático):
+     mvsleeig k4 auto_k4 en -10
+
+   - Atacar runas de Cicada 3301 (Gematria Primus 29):
+     mvsleeig "ᚢᛠᛝᛋᛇᚠᚳᚱᛇᚢᚷᛈᛠᛠᚠᚹᛉᛏᚳᛚᛠᚣᛗᛠᛇᛏᚳᚾᚫᛝᛗᛡᛡᛗᛗᚹ" cicada29 -5
 ===============================================================================================
-'''
+"""
     print(texto_ayuda)
-
 
 def ejecutar_auto_k4(texto, alfabeto, herramientas, puntuar_fn, idioma):
     import time
@@ -397,7 +404,7 @@ def main():
 
     if len(args) < 3:
         print("Uso: mvsleeig <texto|k4> <metodo|ruta> [clave|--dic] [es|en] [-cantidad] [--encriptar]")
-        print("Métodos: vigenere, autokey, quagmire, cesar, atbash, transposicion, playfair, hill, bifid, porta, enigma, supercombo, ataque_masivo, k4_crib")
+        print("Error de sintaxis. Escribe: mvsleeig --help para ver todos los comandos y modos.")
         return
 
     args.pop(0)
@@ -472,13 +479,13 @@ def main():
         resultados = ejecutar_k4_crib(texto, puntuar_logica, hill, playfair)
     elif metodo == "ataque_masivo":
         resultados = ejecutar_ataque_masivo(texto, alfabeto, herramientas, puntuar_logica, idioma)
-    elif metodo == "supercombo":
+    elif metodo in ("supercombo", "supercombo3"):
         resultados = ejecutar_325_rutas(texto, clave, alfabeto, herramientas, puntuar_logica, idioma)
     else:
         diccionario = cargar_diccionario(idioma=idioma)
         cod = mapa_alias.get(metodo)
         if not cod:
-            print(f"Método '{metodo}' no reconocido.")
+            print(f"Método '{metodo}' no reconocido. Escribe: mvsleeig --help para ver la guía completa.")
             return
         for i in range(cantidad):
             if cod in ["VIG", "AUTO"]:
