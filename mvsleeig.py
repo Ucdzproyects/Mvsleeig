@@ -433,8 +433,12 @@ def main():
     for token in args:
         if token.lower() in ["es", "en"]:
             idioma = token.lower()
-        elif token.replace("-", "").isdigit():
-            cantidad = abs(int(token.replace("-", "")))
+        elif token.startswith("-") and token[1:].isdigit():
+            cantidad = abs(int(token[1:]))
+        elif token.isdigit() and ("grons" in metodo):
+            clave_raw = token
+        elif token.isdigit():
+            cantidad = abs(int(token))
         else:
             clave_raw = token.upper()
 
