@@ -16,6 +16,7 @@ def generar_respaldo_completo():
         "mvsleeig.py": "/usr/local/bin/mvsleeig",
         "combinador.py": "/etc/mvsleeig/combinador.py",
         "moderno.py": "/etc/mvsleeig/moderno.py",
+        "libros_rk.py": "/etc/mvsleeig/libros_rk.py",
         "respaldo.py": "/etc/mvsleeig/respaldo.py",
         "k4.txt": "/etc/mvsleeig/k4.txt",
         "claves.txt": "/etc/mvsleeig/claves.txt"

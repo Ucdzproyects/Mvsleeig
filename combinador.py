@@ -389,32 +389,34 @@ def ejecutar_cicada29_dic(texto, puntuar_fn):
 
 
 def ejecutar_running_key(texto, puntuar_fn):
-    """Ataque de Clave Continua (Running Key) deslizando textos historicos sobre K4."""
+    """Ataque de Clave Continua con 30 textos historicos + Brujula de Bronce (directo, inverso 180 y salto ENE)."""
+    from libros_rk import LIBROS_RUNNING_KEY
     dicc = cargar_diccionario(min_len=4, idioma="en")
-    textos_historicos = {
-        "K1_Subtle_Shading": "BETWEENSUBTLESHADINGANDTHEABSENCEOFLIGHTLIESTHENUANCEOFIQLUSION",
-        "K2_Invisible_Forces": "ITWASTOTALLYINVISIBLEHOWSTHATPOSSIBLETHEYUSEDTHEEARTHSMAGNETICFIELDXTHEINFORMATIONWASGATHEREDANDTRANSMITTEDUNDERGRUUNDTOANUNKNOWNLOCATIONXDOESLANGLEYKNOWABOUTTHISTHEYSHOULDITSBURIEDOUTTHERESOMEWHEREXWHOKNOWSTHEEXACTLOCATIONONLYWWTHISWASHISLASTMESSAGEXTHIRTYEIGHTDEGREESFIFTYSEVENMINUTESSIXPOINTFIVESECONDSNORTHSEVENTYSEVENDEGREESEIGHTMINUTESFORTYFOURSECONDSWESTIDBYROWS",
-        "K3_Howard_Carter": "SLOWLYDESPERATLYSLOWLYTHEREMAINSOFPASSAGEDEBRISTHATENCUMBEREDTHELOWERPARTOFTHEDOORWAYWEREREMOVEDWITHTREMBLINGHANDSIMADEATINYBREACHINTHEUPPERLEFTHANDCORNERANDTHENWIDENINGTHEHOLEALITTLEIINSERTEDTHECANDLEANDPEEREDINTHEHOTAIRESCAPINGFROMTHECHAMBERCAUSEDTHEFLAMETOFLICKERBUTPRESENTLYDETAILSOFTHEROOMWITHINEMERGEDFROMTHEMISTXCANYOUSEEANYTHINGQ",
-        "Berliner_Speech": "TWOTHOUSANDYEARSAGOTHEPROUDESTBOASTWASCIVISROMANUSSUMTODAYINTHEWORLDOFFREEDOMTHEPROUDESTBOASTISICHBINEINBERLINERALLFREEMENWHEREVERTHEYLIVEMAYBECITIZENSOFBERLINANDTHEREFOREASAFREEMANITAKEPRIDEINTHEWORDSICHBINEINBERLINER",
-        "CIA_Charter": "THECENTRALINTELLIGENCEAGENCYWASCREATEDIN1947WITHTHESIGNINGOFTHENATIONALSecurityACTBYPRESIDENTHARRYSTRUMAN"
-    }
     alfas = [("EN", "ABCDEFGHIJKLMNOPQRSTUVWXYZ"), ("KRYPTOS", "KRYPTOSABCDEFGHIJLMNQUVWXZ")]
     resultados = []
     n = len(texto)
 
-    for nombre_libro, libro in textos_historicos.items():
-        libro_limpio = "".join(ch for ch in libro.upper() if ch.isalpha())
-        if len(libro_limpio) < n:
-            libro_limpio = (libro_limpio * 3)
-        max_offset = len(libro_limpio) - n + 1
-        for nombre_a, alfa in alfas:
-            mapa = {ch: idx for idx, ch in enumerate(alfa)}
-            for offset in range(max_offset):
-                ventana = libro_limpio[offset:offset+n]
-                desc = "".join(alfa[(mapa[texto[i]] - mapa[ventana[i]]) % 26] for i in range(n))
-                pals = detectar_palabras(desc, dicc, min_len=4)
-                bonus = sum(100.0 for p in ["EAST", "NORTHEAST", "BERLIN", "CLOCK"] if p in desc)
-                if len(pals) >= 2 or bonus > 0:
-                    sc = round(puntuar_fn(desc, "en") + sum(len(p) * 4 for p in pals) + bonus, 2)
-                    resultados.append((sc, desc, f"RunningKey [{nombre_libro} +{offset}] ({nombre_a})", pals))
+    print(f"[*] Analizando {len(LIBROS_RUNNING_KEY)} textos historicos + Brujula de Bronce (Directo, Sur 180, Salto ENE=6/16)...")
+    for nombre_libro, libro in LIBROS_RUNNING_KEY.items():
+        base = "".join(ch for ch in libro.upper() if ch.isalpha())
+        if len(base) < n:
+            base = base * 3
+        variantes_brujula = [
+            ("Directo", base),
+            ("Brujula_Sur_180", base[::-1]),
+            ("Brujula_ENE_Salto6", "".join(base[i::6] for i in range(6))),
+            ("Brujula_Rosa16", "".join(base[i::16] for i in range(16)))
+        ]
+        for modo_b, seq in variantes_brujula:
+            max_offset = len(seq) - n + 1
+            for nombre_a, alfa in alfas:
+                mapa = {ch: idx for idx, ch in enumerate(alfa)}
+                for offset in range(max_offset):
+                    ventana = seq[offset:offset+n]
+                    desc = "".join(alfa[(mapa[texto[i]] - mapa[ventana[i]]) % 26] for i in range(n))
+                    pals = detectar_palabras(desc, dicc, min_len=4)
+                    bonus = sum(100.0 for p in ["EAST", "NORTHEAST", "BERLIN", "CLOCK"] if p in desc)
+                    if len(pals) >= 2 or bonus > 0:
+                        sc = round(puntuar_fn(desc, "en") + sum(len(p) * 4 for p in pals) + bonus, 2)
+                        resultados.append((sc, desc, f"RK [{nombre_libro} | {modo_b} +{offset}] ({nombre_a})", pals))
     return resultados

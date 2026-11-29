@@ -300,7 +300,7 @@ USO GENERAL:
    - ataque_masivo : Barre la lista de 50 claves históricas de Kryptos (/etc/mvsleeig/claves.txt).
    - k4_crib       : Laboratorio especial para K4 (ingeniería inversa con EASTNORTHEAST y BERLINCLOCK).
    - auto_k4       : Ataque híbrido automático (--dic + --mutar) sobre K4 con BIFID, PORTA, ENIGMA, QUAG, VIG y TRAN.
-   - running_key   : Ataque de Clave Continua deslizando textos históricos (K1, K2, K3 Howard Carter, Berlín) sobre K4.
+   - running_key   : Ataque de Clave Continua con 30 textos históricos (K0 Morse, Independencia, Constitución) + Brújula de Bronce.
    - cicada29      : Laboratorio Gematria Primus (29 runas Futhark, números primos y totiente de Euler).
    - moderno       : Pelador de Base64/Hex/Binario + Fuerza bruta XOR (256 bytes y Cicada Mod 29).
 
