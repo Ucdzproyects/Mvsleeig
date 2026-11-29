@@ -493,8 +493,24 @@ def main():
     elif usar_mutar:
         resultados = ejecutar_mutacion_genetica(texto, clave, alfabeto, herramientas, puntuar_logica, idioma)
     elif usar_dic:
-        metodo_dic = mapa_alias.get(metodo, metodo)
-        resultados = ejecutar_ataque_diccionario(texto, metodo_dic, alfabeto, herramientas, puntuar_logica, idioma)
+        if metodo in ("gronsfeld", "grons"):
+            import time
+            dicc = cargar_diccionario(min_len=3, idioma=idioma)
+            claves_num = list(dict.fromkeys([str(i) for i in range(10000)] + [f"{i:04d}" for i in range(10000)] + [f"{i:05d}" for i in range(10000, 100000)]))
+            total = len(claves_num)
+            print(f"[*] Modo Gronsfeld --dic ({idioma.upper()}): Barriendo {total} claves numericas (0 - 99999)...")
+            t0 = time.time()
+            resultados = []
+            for idx, cl_n in enumerate(claves_num, 1):
+                res = gronsfeld(texto, cl_n, alfabeto)
+                pals = detectar_palabras(res, dicc, min_len=3)
+                if len(pals) >= 2:
+                    sc = round(puntuar_logica(res, idioma) + sum(len(p) * 4 for p in pals), 2)
+                    resultados.append((sc, res, f"Gronsfeld [{cl_n}]", pals))
+            print(f"[*] Barrido completado en {round(time.time() - t0, 2)}s.\n")
+        else:
+            metodo_dic = mapa_alias.get(metodo, metodo)
+            resultados = ejecutar_ataque_diccionario(texto, metodo_dic, alfabeto, herramientas, puntuar_logica, idioma)
     elif metodo == "coordenadas":
         resultados = ejecutar_coordenadas_k2(texto, puntuar_logica)
     elif metodo == "running_key":
