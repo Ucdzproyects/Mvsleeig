@@ -420,3 +420,38 @@ def ejecutar_running_key(texto, puntuar_fn):
                         sc = round(puntuar_fn(desc, "en") + sum(len(p) * 4 for p in pals) + bonus, 2)
                         resultados.append((sc, desc, f"RK [{nombre_libro} | {modo_b} +{offset}] ({nombre_a})", pals))
     return resultados
+
+
+def ejecutar_coordenadas_k2(texto, puntuar_fn):
+    """Aplica las coordenadas exactas del objeto enterrado en K2 (38 57 6.5 N, 77 08 44 W) como clave numerica (Gronsfeld) y saltos."""
+    dicc = cargar_diccionario(min_len=4, idioma="en")
+    alfas = [("EN", "ABCDEFGHIJKLMNOPQRSTUVWXYZ"), ("KRYPTOS", "KRYPTOSABCDEFGHIJLMNQUVWXZ")]
+    secuencias = [
+        ("Coord_Completa_38576577844", [3, 8, 5, 7, 6, 5, 7, 7, 8, 4, 4]),
+        ("Coord_Sin_Decimal_38576770844", [3, 8, 5, 7, 6, 7, 7, 0, 8, 4, 4]),
+        ("Coord_Invertida_44877567583", [4, 4, 8, 7, 7, 5, 6, 7, 5, 8, 3]),
+        ("Grados_Min_Seg_38_57_65_77_8_44", [38, 57, 65, 77, 8, 44])
+    ]
+    resultados = []
+    n = len(texto)
+
+    for nombre_seq, nums in secuencias:
+        for nombre_a, alfa in alfas:
+            mapa = {ch: idx for idx, ch in enumerate(alfa)}
+            # Resta y suma modular (Gronsfeld)
+            for signo, etiq_s in [(-1, "Resta"), (1, "Suma")]:
+                desc = "".join(alfa[(mapa[texto[i]] + signo * nums[i % len(nums)]) % 26] for i in range(n))
+                pals = detectar_palabras(desc, dicc, min_len=4)
+                bonus = sum(100.0 for p in ["EAST", "NORTHEAST", "BERLIN", "CLOCK"] if p in desc)
+                sc = round(puntuar_fn(desc, "en") + sum(len(p) * 4 for p in pals) + bonus, 2)
+                resultados.append((sc, desc, f"ObjetoEnterrado [{nombre_seq} | {etiq_s}] ({nombre_a})", pals))
+
+    # Tambien probamos lectura por saltos usando los numeros de las coordenadas (38, 57, 77, 44, 65)
+    for salto in [38, 57, 65, 77, 44, 8, 6]:
+        reord = "".join(texto[(i * salto) % n] for i in range(n))
+        pals = detectar_palabras(reord, dicc, min_len=4)
+        bonus = sum(100.0 for p in ["EAST", "NORTHEAST", "BERLIN", "CLOCK"] if p in reord)
+        sc = round(puntuar_fn(reord, "en") + sum(len(p) * 4 for p in pals) + bonus, 2)
+        resultados.append((sc, reord, f"ObjetoEnterrado Salto Modular ({salto} mod 97)", pals))
+
+    return resultados

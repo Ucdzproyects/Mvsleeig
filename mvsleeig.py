@@ -6,7 +6,7 @@ import math
 sys.path.append("/etc/mvsleeig")
 from respaldo import generar_respaldo_completo
 from moderno import ejecutar_ataque_moderno
-from combinador import ejecutar_325_rutas, ejecutar_ataque_masivo, ejecutar_ataque_diccionario, ejecutar_k4_crib, ejecutar_cicada29, ejecutar_cicada29_dic, ejecutar_running_key, cargar_diccionario, detectar_palabras
+from combinador import ejecutar_325_rutas, ejecutar_ataque_masivo, ejecutar_ataque_diccionario, ejecutar_k4_crib, ejecutar_cicada29, ejecutar_cicada29_dic, ejecutar_running_key, ejecutar_coordenadas_k2, cargar_diccionario, detectar_palabras
 
 ALFA_EN = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 ALFA_ES = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"
@@ -301,6 +301,7 @@ USO GENERAL:
    - k4_crib       : Laboratorio especial para K4 (ingeniería inversa con EASTNORTHEAST y BERLINCLOCK).
    - auto_k4       : Ataque híbrido automático (--dic + --mutar) sobre K4 con BIFID, PORTA, ENIGMA, QUAG, VIG y TRAN.
    - running_key   : Ataque de Clave Continua con 30 textos históricos (K0 Morse, Independencia, Constitución) + Brújula de Bronce.
+   - coordenadas   : Cifrado Gronsfeld y saltos mod 97 usando las coordenadas del objeto enterrado en K2 (38°57'6.5"N 77°08'44"W).
    - cicada29      : Laboratorio Gematria Primus (29 runas Futhark, números primos y totiente de Euler).
    - moderno       : Pelador de Base64/Hex/Binario + Fuerza bruta XOR (256 bytes y Cicada Mod 29).
 
@@ -476,6 +477,8 @@ def main():
     elif usar_dic:
         metodo_dic = mapa_alias.get(metodo, metodo)
         resultados = ejecutar_ataque_diccionario(texto, metodo_dic, alfabeto, herramientas, puntuar_logica, idioma)
+    elif metodo == "coordenadas":
+        resultados = ejecutar_coordenadas_k2(texto, puntuar_logica)
     elif metodo == "running_key":
         resultados = ejecutar_running_key(texto, puntuar_logica)
     elif metodo == "k4_crib":
