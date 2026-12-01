@@ -2,7 +2,7 @@
 Actualizado automaticamente el: 2026-11-29 15:18
 
 ## Caracteristicas principales
-- **11 algoritmos clasicos e historicos:** Vigenere, Autokey, Quagmire III, Cesar, Atbash, Transposicion Columnar, Playfair, Hill 2x2, Bifid, Porta y Enigma M3.
+- **12 algoritmos clasicos e historicos:** Vigenere, Autokey, Quagmire III, Cesar, Atbash, Transposicion Columnar, Playfair, Hill 2x2, Bifid, Porta,Gronsfeld y Enigma M3.
 - **Motor multinucleo (`--dic`):** Fuerza bruta paralela usando todos los nucleos de la CPU.
 - **Refinador genetico (`--mutar`):** Mutacion de claves vecinas para resolver "casi aciertos".
 - **Laboratorio Kryptos K4 (`k4_crib` y `auto_k4`):** Ingenieria inversa sobre EASTNORTHEAST y BERLINCLOCK.
