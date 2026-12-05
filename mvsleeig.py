@@ -38,6 +38,22 @@ def puntuar_logica(texto, idioma):
     total = sum(freqs.get(c, 0) for c in texto)
     return round(total / max(len(texto), 1), 2)
 
+def polibio(texto, clave, alfabeto, encriptar=False):
+    """Cifrado de Polibio 5x5 con palabra clave secreta."""
+    base = "ABCDEFGHIKLMNOPQRSTUVWXYZ"
+    cl = "".join(dict.fromkeys((clave + base).upper().replace("J", "I")))
+    cuadro = [c for c in cl if c in base][:25]
+    if encriptar:
+        t = texto.upper().replace("J", "I")
+        return " ".join(f"{cuadro.index(c)//5 + 1}{cuadro.index(c)%5 + 1}" for c in t if c in cuadro)
+    else:
+        digs = [ch for ch in texto if ch in "12345"]
+        out = []
+        for i in range(0, len(digs) - 1, 2):
+            f_idx, c_idx = int(digs[i]) - 1, int(digs[i+1]) - 1
+            out.append(cuadro[f_idx * 5 + c_idx])
+        return "".join(out)
+
 def gronsfeld(texto, clave, alfabeto, encriptar=False):
     """Cifrado Gronsfeld (variante numerica de Vigenere usando digitos como clave)."""
     n = len(alfabeto)
@@ -292,7 +308,7 @@ def mostrar_ayuda():
 USO GENERAL:
   mvsleeig <texto | k4> <metodo> [clave] [idioma: es | en] [-cantidad] [opciones]
 
-1. CIFRADOS INDIVIDUALES (12 algoritmos disponibles):
+1. CIFRADOS INDIVIDUALES (13 algoritmos disponibles):
    - vigenere      : Sustitución polialfabética clásica.
    - autokey       : Cifrado autoclave (usa el propio texto claro como clave).
    - quagmire      : Variante Quagmire III con el alfabeto de Kryptos.
@@ -305,6 +321,7 @@ USO GENERAL:
    - porta         : 13 alfabetos partidos recíprocos (Della Porta).
    - enigma        : Simulador Enigma M3 (Rotores I, II, III + Reflector UKW-B).
    - gronsfeld     : Sustitución polialfabética numérica (Vigenère con clave de dígitos).
+   - polibio       : Rejilla 5x5 con clave secreta que transforma letras en coordenadas numéricas.
 
 2. MODOS DE ATAQUE AUTOMÁTICO Y LABORATORIOS ESPECIALES:
    - supercombo    : Prueba combinaciones encadenadas de hasta 2 capas (con --dic) o 4 capas.
@@ -458,13 +475,15 @@ def main():
         "BIFID": bifid,
         "PORTA": porta,
         "ENIGMA": enigma,
-        "GRONS": gronsfeld
+        "GRONS": gronsfeld,
+        "POLIBIO": polibio
     }
     mapa_alias = {
         "vigenere": "VIG", "autokey": "AUTO", "quagmire": "QUAG", "cesar": "CES",
         "atbash": "ATB", "transposicion": "TRAN", "playfair": "PLAY", "hill": "HILL",
         "bifid": "BIFID", "porta": "PORTA", "enigma": "ENIGMA",
-        "gronsfeld": "GRONS"
+        "gronsfeld": "GRONS",
+        "polibio": "POLIBIO"
     }
 
     if modo_enc:
