@@ -1,5 +1,5 @@
 # MVSLEEIG v5.6 — Suite de Criptoanalisis y Cifrado Multicapa
-Actualizado automaticamente el: 2026-12-05 17:25
+Actualizado automaticamente el: 2026-12-05 21:45
 
 ## Caracteristicas principales
 - **13 algoritmos clasicos e historicos:** Vigenere, Autokey, Quagmire III, Cesar, Atbash, Transposicion Columnar, Playfair, Hill 2x2, Bifid, Porta, Enigma M3, Gronsfeld y Polibio 5x5.

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MVSLEEIG // K0_N3x :: 0x333</title>
+<style>
+  body { background-color: #050505; color: #00ff41; font-family: "Courier New", Courier, monospace; margin: 0; padding: 20px; line-height: 1.5; }
+  .container { max-width: 900px; margin: 0 auto; border: 1px solid #00ff41; padding: 25px; box-shadow: 0 0 20px rgba(0, 255, 65, 0.15); background: #0a0a0a; }
+  .runes { text-align: center; letter-spacing: 6px; color: #00aa2b; font-size: 1.1rem; margin-bottom: 10px; }
+  h1 { text-align: center; font-size: 2rem; margin: 5px 0; text-shadow: 0 0 8px #00ff41; }
+  .subtitle { text-align: center; color: #88ffaa; margin-bottom: 25px; font-size: 0.95rem; }
+  .box { border: 1px dashed #008f11; padding: 15px; margin-bottom: 20px; background: #070d07; }
+  h2 { margin-top: 0; font-size: 1.2rem; border-bottom: 1px solid #008f11; padding-bottom: 5px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .btn { display: inline-block; background: #003b00; color: #00ff41; border: 1px solid #00ff41; padding: 10px 18px; text-decoration: none; font-weight: bold; margin: 5px 5px 5px 0; cursor: pointer; font-family: inherit; }
+  .btn:hover { background: #00ff41; color: #050505; }
+  input { background: #000; border: 1px solid #00ff41; color: #00ff41; padding: 8px; width: 70%; font-family: inherit; font-size: 1rem; }
+  pre { background: #000; padding: 12px; overflow-x: auto; border-left: 3px solid #00ff41; color: #b8ffcb; }
+  .footer { text-align: center; margin-top: 25px; font-size: 0.85rem; color: #008f11; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="runes">ᚠ ᚢ ᚦ ᚩ ᚱ ᚳ ᚷ ᚹ ᚻ ᚾ ᛁ ᛄ ᛇ ᛈ ᛉ ᛋ ᛏ ᛒ ᛖ ᛗ ᛚ ᛝ ᛟ ᛞ ᚪ ᚫ ᚣ ᛡ ᛠ</div>
+  <h1>[ MVSLEEIG v5.6 ]</h1>
+  <div class="subtitle">SUITE DE CRIPTOANÁLISIS MULTICAPA &bull; FIRMA: K0_N3x :: 0x333</div>
+  <div class="box">
+    <h2>&gt; ESTADO DEL SISTEMA</h2>
+    <p>Herramienta de código abierto en Python desarrollada en Linux para investigar enigmas históricos, retos ARG y cifrados militares. Incluye procesamiento paralelo multinúcleo, algoritmos genéticos y soporte nativo para runas Futhark (Gematria Primus).</p>
+    <a class="btn" href="https://github.com" target="_blank">[ VER CÓDIGO EN GITHUB ]</a>
+    <a class="btn" href="Proyecto_MVSLEEIG.pdf" target="_blank">[ DESCARGAR MANUAL PDF ]</a>
+  </div>
+  <div class="box">
+    <h2>&gt; ARSENAL CRIPTOGRÁFICO (13 ALGORITMOS + LABORATORIOS)</h2>
+    <div class="grid">
+      <div>&bull; Enigma M3 (Rotores I-III + UKW-B)</div>
+      <div>&bull; Hill 2&times;2 (Álgebra modular)</div>
+      <div>&bull; Bifid 5&times;5 (Delastelle)</div>
+      <div>&bull; Porta (13 alfabetos recíprocos)</div>
+      <div>&bull; Gronsfeld (Clave numérica 0-99999)</div>
+      <div>&bull; Cuadrado de Polibio 5&times;5</div>
+      <div>&bull; Quagmire III (Alfabeto Kryptos)</div>
+      <div>&bull; Vigenère &amp; Autokey</div>
+      <div>&bull; Playfair &amp; Transposición</div>
+      <div>&bull; César &amp; Atbash</div>
+      <div>&bull; Laboratorio Kryptos K4 (30 libros)</div>
+      <div>&bull; Cicada 3301 (Gematria Mod 29)</div>
+      <div>&bull; Decodificador XOR / Base64 / Hex</div>
+      <div>&bull; Ataque Triple Capa (supercombo3)</div>
+    </div>
+  </div>
+  <div class="box">
+    <h2>&gt; PRUEBA EN VIVO: ORÁCULO ATBASH</h2>
+    <p>Escribe un mensaje para invertirlo en tiempo real con el espejo Atbash:</p>
+    <input type="text" id="entrada" placeholder="ESCRIBE TU MENSAJE AQUÍ..." oninput="cifrarAtbash()">
+    <p>&gt; SALIDA CIFRADA: <strong id="salida" style="color:#fff;">---</strong></p>
+  </div>
+  <div class="box">
+    <h2>&gt; RETO ACTIVO [0x333]</h2>
+    <p>Descifra la siguiente cadena usando <code>mvsleeig</code>:</p>
+    <pre>OZXFIRLHRWZWVHOZXOZEV</pre>
+  </div>
+  <div class="footer">NO BUSQUES RESPUESTAS DONDE TODOS MIRAN &bull; K0_N3x :: 0x333</div>
+</div>
+<script>
+function cifrarAtbash() {
+  const alfa = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const rev  = "ZYXWVUTSRQPONMLKJIHGFEDCBA";
+  const txt = document.getElementById("entrada").value.toUpperCase();
+  let res = "";
+  for (let ch of txt) {
+    let idx = alfa.indexOf(ch);
+    res += idx !== -1 ? rev[idx] : ch;
+  }
+  document.getElementById("salida").textContent = res || "---";
+}
+</script>
+</body>
+</html>
