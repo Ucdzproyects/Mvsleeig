@@ -29,16 +29,27 @@ def generar_respaldo_completo():
     # 2. Crear README.md listo para compartir o subir a GitHub
     ruta_readme = os.path.join(carpeta_destino, "README.md")
     with open(ruta_readme, "w", encoding="utf-8") as f:
-        f.write(f"""# MVSLEEIG — Suite de Criptoanalisis y Cifrado Multicapa
+        f.write(f"""# MVSLEEIG v5.6 — Suite de Criptoanalisis y Cifrado Multicapa
 Actualizado automaticamente el: {fecha}
 
 ## Caracteristicas principales
-- **11 algoritmos clasicos e historicos:** Vigenere, Autokey, Quagmire III, Cesar, Atbash, Transposicion Columnar, Playfair, Hill 2x2, Bifid, Porta y Enigma M3.
-- **Motor multinucleo (`--dic`):** Fuerza bruta paralela usando todos los nucleos de la CPU.
+- **13 algoritmos clasicos e historicos:** Vigenere, Autokey, Quagmire III, Cesar, Atbash, Transposicion Columnar, Playfair, Hill 2x2, Bifid, Porta, Enigma M3, Gronsfeld y Polibio 5x5.
+- **Motor multinucleo (`--dic`):** Fuerza bruta paralela usando todos los nucleos de la CPU (incluyendo barrido numerico `0-99999` para Gronsfeld).
+- **Ataque de triple capa (`supercombo3`):** Rompe combinaciones encadenadas de hasta 3 cifrados distintos a ciegas.
 - **Refinador genetico (`--mutar`):** Mutacion de claves vecinas para resolver "casi aciertos".
-- **Laboratorio Kryptos K4 (`k4_crib` y `auto_k4`):** Ingenieria inversa sobre EASTNORTHEAST y BERLINCLOCK.
-- **Modulo Cicada 3301 (`cicada29`):** Gematria Primus de 29 runas Futhark, numeros primos y totiente de Euler.
-- **Creador de retos (`--encriptar`):** Cifrado multicapa personalizado.
+- **Laboratorio Kryptos K4 (`k4_crib`, `auto_k4`, `running_key`, `coordenadas`):** Ingenieria inversa sobre EASTNORTHEAST y BERLINCLOCK, clave continua con 30 textos historicos (K0 Morse, Declaracion de Independencia, Howard Carter), Brujula de Bronce y coordenadas del K2.
+- **Modulo Cicada 3301 (`cicada29`):** Traductor nativo de runas Futhark a la Gematria Primus de 29 simbolos, numeros primos y totiente de Euler.
+- **Decodificador moderno (`--moderno`):** Pelador en cadena de Base64, Hexadecimal y Binario + fuerza bruta XOR (256 bytes y modulo 29).
+- **Creador de retos (`--encriptar`):** Cifrado multicapa personalizado en 1, 2 o 3 capas.
+
+## Instalacion rapida en Linux
+```bash
+sudo mkdir -p /etc/mvsleeig
+sudo cp combinador.py moderno.py libros_rk.py respaldo.py k4.txt claves.txt /etc/mvsleeig/
+sudo cp mvsleeig.py /usr/local/bin/mvsleeig
+sudo chmod +x /usr/local/bin/mvsleeig
+mvsleeig --help
+```
 """)
 
     # 3. Generar el PDF completo con guia + codigo fuente actualizado
