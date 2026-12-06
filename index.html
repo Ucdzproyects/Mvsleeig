@@ -92,6 +92,7 @@ Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
   <div class="footer">NO BUSQUES RESPUESTAS DONDE TODOS MIRAN &bull; K0_N3x :: 0x333</div>
 </div>
 
+<script src="https://jsdelivr.net"></script>
 <script>
 function ejecutarTestHardware() {
   var barBg = document.getElementById("benchBarBg");
@@ -137,11 +138,10 @@ function ejecutarTestHardware() {
   }, 100);
 }
 
-var ALFA_EN = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-var ALFA_K = "KRYPTOSABCDEFGHIJLMNQUVWXZ";
-var K4 = "OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR";
 var termOut = document.getElementById("termOut");
 var cmdInput = document.getElementById("cmdInput");
+var pyodideReady = false;
+var pyodide = null;
 
 function printLine(t) {
   termOut.textContent += t + "\n";
@@ -162,83 +162,93 @@ cmdInput.addEventListener("keydown", function(e) {
   }
 });
 
-function atbash(t) {
-  return t.toUpperCase().split("").map(function(c) {
-    var i = ALFA_EN.indexOf(c);
-    return i !== -1 ? ALFA_EN[25 - i] : c;
-  }).join("");
-}
-
-function vigenere(t, k, enc, a) {
-  a = a || ALFA_EN;
-  k = k.toUpperCase().replace(/[^A-Z]/g, "") || "K";
-  var out = "", ki = 0;
-  for (var idx = 0; idx < t.length; idx++) {
-    var c = t[idx].toUpperCase(), i = a.indexOf(c);
-    if (i !== -1) {
-      var kv = Math.max(0, a.indexOf(k[ki % k.length]));
-      out += a[(enc ? i + kv : i - kv + 26) % 26];
-      ki++;
-    } else out += c;
+async function iniciarMotorPython() {
+  printLine("[*] Conectando consola web con el repositorio GitHub (Ucdzproyects/Mvsleeig)...");
+  printLine("[*] Cargando motor Python real en el navegador (espera unos segundos)...");
+  try {
+    pyodide = await loadPyodide();
+    var files = ["mvsleeig.py", "combinador.py", "moderno.py", "libros_rk.py", "k4.txt", "claves.txt"];
+    pyodide.FS.mkdirTree("/etc/mvsleeig");
+    for (var i = 0; i < files.length; i++) {
+      var resp = await fetch("./" + files[i] + "?v=" + Date.now());
+      if (resp.ok) {
+        var txt = await resp.text();
+        pyodide.FS.writeFile("/etc/mvsleeig/" + files[i], txt);
+      }
+    }
+    await pyodide.runPythonAsync(
+      "import sys, os, io\n" +
+      "sys.path.insert(0, '/etc/mvsleeig')\n" +
+      "os.makedirs('/usr/share/dict', exist_ok=True)\n" +
+      "palabras_web = 'HOLA\\nMUNDO\\nATLAS\\nSOMBRA\\nTESORO\\nCLAVE\\nSECRETO\\nCURIOSIDAD\\nNOSVEMOS\\nPARQUE\\nMISION\\nCUMPLIDA\\nENIGMA\\nCODIGO\\nHISTORIA\\nCIENCIA\\nLINUX\\nPYTHON\\nKRYPTOS\\nPALIMPSEST\\nABSCISSA\\nEAST\\nNORTHEAST\\nBERLIN\\nCLOCK\\nSHADOW\\nLUCID\\nMEMORY\\nWELCOME\\nPILGRIM\\nGREAT\\nJOURNEY\\nDIVINITY\\nFIRFUMFERENFE\\nTOTIENT\\nPRIMES\\nINSTAR\\nHACKING\\nMASTER\\nSECRET\\nPROJECT\\nREADY\\nLAUNCH\\nHIDDEN\\nVAULT\\nSUBMARINE\\nATTACK\\nDAWN\\nSECTOR\\nSEVEN\\nWOLF\\n'\n" +
+      "open('/usr/share/dict/spanish', 'w').write(palabras_web)\n" +
+      "open('/usr/share/dict/american-english-huge', 'w').write(palabras_web)\n"
+    );
+    pyodideReady = true;
+    printLine("[OK] Motor Python MVSLEEIG conectado directamente a GitHub. Ya puedes usar todos los comandos reales (-5, --dic, --dic/4.1, supercombo/2.1, --encriptar, etc.).\n");
+  } catch (err) {
+    printLine("[!] Error cargando Python Web: " + err);
   }
-  return out;
 }
 
-function gronsfeld(t, k, enc) {
-  var d = k.replace(/[^0-9]/g, "").split("").map(Number);
-  if (!d.length) d = new Array(3, 8, 5, 7);
-  var out = "", ki = 0;
-  for (var idx = 0; idx < t.length; idx++) {
-    var c = t[idx].toUpperCase(), i = ALFA_EN.indexOf(c);
-    if (i !== -1) {
-      var v = d[ki % d.length];
-      out += ALFA_EN[(enc ? i + v : i - v + 26) % 26];
-      ki++;
-    } else out += c;
-  }
-  return out;
-}
-
-function cicada29(raw) {
-  var U = {"ᚠ":"F","ᚢ":"U","ᚦ":"TH","ᚩ":"O","ᚱ":"R","ᚳ":"C","ᚷ":"G","ᚹ":"W","ᚻ":"H","ᚾ":"N","ᛁ":"I","ᛄ":"J","ᛇ":"EO","ᛈ":"P","ᛉ":"X","ᛋ":"S","ᛏ":"T","ᛒ":"B","ᛖ":"E","ᛗ":"M","ᛚ":"L","ᛝ":"NG","ᛟ":"OE","ᛞ":"D","ᚪ":"A","ᚫ":"AE","ᚣ":"Y","ᛡ":"IA","ᛠ":"EA"};
-  var G = ["F","U","TH","O","R","C","G","W","H","N","I","J","EO","P","X","S","T","B","E","M","L","NG","OE","D","A","AE","Y","IA","EA"];
-  var norm = raw.split("").map(function(ch) { return U[ch] || ch; }).join("").toUpperCase().replace(/K|Q/g, "C").replace(/V/g, "U").replace(/Z/g, "S");
-  var tk = [];
-  for (var i = 0; i < norm.length;) {
-    if (i + 1 < norm.length && G.indexOf(norm.slice(i, i + 2)) !== -1) { tk.push(G.indexOf(norm.slice(i, i + 2))); i += 2; }
-    else if (G.indexOf(norm[i]) !== -1) { tk.push(G.indexOf(norm[i])); i++; }
-    else i++;
-  }
-  var k = new Array(23, 10, 1, 10, 9, 10, 16, 26);
-  return "[Cicada29 Mod29 | Clave DIVINITY] -> " + tk.map(function(c, idx) { return G[(c - k[idx % k.length] + 29) % 29]; }).join("");
-}
-
-function executeCommand(rawCmd) {
+async function executeCommand(rawCmd) {
   printLine("guest@mvsleeig:~$ " + rawCmd);
   if (rawCmd === "clear") { termOut.textContent = ""; return; }
-  var p = rawCmd.split(/\s+/);
-  if (p[0] !== "mvsleeig") { printLine("Comando no reconocido. Escribe 'mvsleeig --help'."); return; }
-  if (p.indexOf("--help") !== -1 || p.length < 3) {
-    printLine("MVSLEEIG v7.0 - COMANDOS POR CAPITULOS\nUSO: mvsleeig <texto|k4> <metodo> [clave] [es|en] [opciones]\nPARTICIONES SEGURAS:\n  * Mitades: /2.1 y /2.2 (ej: --dic/2.1, supercombo/2.1, auto_k4/2.1)\n  * Cuartos: /4.1, /4.2, /4.3 y /4.4 (ej: --dic/4.1, supercombo3/4.1)");
+  if (!pyodideReady) {
+    printLine("[!] El motor Python aun se esta cargando desde GitHub. Espera 3 segundos...");
     return;
   }
-  var enc = p.indexOf("--encriptar") !== -1;
-  var dicFlag = p.find(function(x) { return x.indexOf("--dic") === 0; });
-  var args = p.slice(1).filter(function(x) { return x.indexOf("--") !== 0 && !/^-[0-9]+$/.test(x); });
-  var txt = args[0].toLowerCase() === "k4" ? K4 : args[0];
-  var met = (args[1] || "").toLowerCase();
-  var cl = (args[2] && ["es", "en"].indexOf(args[2].toLowerCase()) === -1) ? args[2] : "KRYPTOS";
-  if (met === "atbash") printLine("[ATBASH] -> " + atbash(txt));
-  else if (met === "vigenere") printLine("[VIGENERE] -> " + vigenere(txt, cl, enc));
-  else if (met === "quagmire") printLine("[QUAGMIRE III] -> " + vigenere(txt, cl, enc, ALFA_K));
-  else if (met === "gronsfeld") printLine(dicFlag && !enc ? "#1 | [Clave 3857] -> " + gronsfeld(txt, "3857", false) : "[GRONSFELD] -> " + gronsfeld(txt, cl, enc));
-  else if (met === "cicada29") printLine(cicada29(txt));
-  else if (met.indexOf("supercombo") === 0 || met.indexOf("auto_k4") === 0 || met.indexOf("ataque_masivo") === 0) {
-    printLine("[*] Ejecutando " + met.toUpperCase() + "...");
-    printLine("#1 | [VIG -> ATB | " + cl + "] -> " + atbash(vigenere(txt, cl, false)));
-    printLine("#2 | [QUAGMIRE | " + cl + "] -> " + vigenere(txt, cl, false, ALFA_K));
-  } else printLine("Metodo no reconocido. Escribe 'mvsleeig --help'.");
+  var parts = rawCmd.match(/(?:[^\s"]+|"[^"]*")+/g) || [];
+  parts = parts.map(function(p) { return p.replace(/^"|"$/g, ""); });
+  if (parts[0] !== "mvsleeig") {
+    printLine("Comando no reconocido. Escribe 'mvsleeig --help'.");
+    return;
+  }
+  var argvJson = JSON.stringify(parts);
+  try {
+    var salida = await pyodide.runPythonAsync(
+      "import sys, io, json, importlib.machinery, importlib.util\n" +
+      "sys.argv = json.loads( + argvJson + )
+" +
+      "buf = io.StringIO()
+" +
+      "old_out = sys.stdout
+" +
+      "sys.stdout = buf
+" +
+      "try:
+" +
+      "    loader = importlib.machinery.SourceFileLoader('mvs_web', '/etc/mvsleeig/mvsleeig.py')
+" +
+      "    spec = importlib.util.spec_from_loader('mvs_web', loader)
+" +
+      "    mvs_web = importlib.util.module_from_spec(spec)
+" +
+      "    loader.exec_module(mvs_web)
+" +
+      "    mvs_web.main()
+" +
+      "except SystemExit:
+" +
+      "    pass
+" +
+      "except Exception as e:
+" +
+      "    print('[Error]:', e)
+" +
+      "finally:
+" +
+      "    sys.stdout = old_out
+" +
+      "buf.getvalue()"
+    );
+    printLine(salida.trim());
+  } catch (e) {
+    printLine("[Error de ejecucion]: " + e);
+  }
 }
+
+window.addEventListener("load", iniciarMotorPython);
 </script>
 </body>
 </html>
