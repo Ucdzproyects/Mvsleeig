@@ -84,7 +84,7 @@ Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
 
   <div class="box">
     <h2>&gt; DESCARGAS Y CÓDIGO ABIERTO</h2>
-    <a class="btn" href="https://github.com" target="_blank">[ REPOSITORIO GITHUB ]</a>
+    <a class="btn" href="https://github.com/Ucdzproyects/Mvsleeig" target="_blank">[ REPOSITORIO GITHUB ]</a>
     <a class="btn" href="Proyecto_MVSLEEIG.pdf" target="_blank">[ MANUAL COMPLETO PDF ]</a>
     <a class="btn" href="Comandos_Ligeros_MVSLEEIG.pdf" target="_blank">[ PDF EQUIPOS LENTOS ]</a>
   </div>
@@ -94,86 +94,150 @@ Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
 
 <script>
 function ejecutarTestHardware() {
-  const barBg = document.getElementById("benchBarBg"), barFill = document.getElementById("benchBarFill"), diag = document.getElementById("diagResult");
-  barBg.style.display = "block"; diag.style.display = "none"; barFill.style.width = "20%";
-  setTimeout(() => {
-    const nucleos = navigator.hardwareConcurrency || 2;
-    const ramGB = navigator.deviceMemory || 4;
-    const t0 = performance.now();
-    let acc = 0, arr = new Array(250000);
-    for (let i = 0; i < 250000; i++) { acc = (acc + ((i * 17 + 23) % 29)) ^ (i & 255); arr[i] = acc; }
+  var barBg = document.getElementById("benchBarBg");
+  var barFill = document.getElementById("benchBarFill");
+  var diag = document.getElementById("diagResult");
+  barBg.style.display = "block";
+  diag.style.display = "none";
+  barFill.style.width = "25%";
+
+  setTimeout(function() {
+    var nucleos = navigator.hardwareConcurrency || 2;
+    var ramGB = navigator.deviceMemory || 4;
+    var t0 = performance.now();
+    var acc = 0;
+    var arr = new Array(250000);
+    for (var i = 0; i < 250000; i++) {
+      acc = (acc + ((i * 17 + 23) % 29)) ^ (i & 255);
+      arr[i] = acc;
+    }
     barFill.style.width = "70%";
-    for (let j = 0; j < 150000; j++) { acc = (acc * 31 + arr[j % 250000]) % 1000003; }
-    const ms = Math.round(performance.now() - t0);
+    for (var j = 0; j < 150000; j++) {
+      acc = (acc * 31 + arr[j % 250000]) % 1000003;
+    }
+    var ms = Math.round(performance.now() - t0);
     barFill.style.width = "100%";
-    let score = (nucleos * 18) + (ramGB * 12) - (ms * 0.6);
-    setTimeout(() => {
-      diag.style.display = "block"; diag.className = "diag-result";
-      const stats = `[Núcleos: ${nucleos} | RAM est.: ${ramGB} GB | Latencia CPU/RAM: ${ms} ms]\n\n`;
+    var score = (nucleos * 18) + (ramGB * 12) - (ms * 0.6);
+
+    setTimeout(function() {
+      diag.style.display = "block";
+      diag.className = "diag-result";
+      var stats = "[Nucleos: " + nucleos + " | RAM est.: " + ramGB + " GB | Tiempo CPU/RAM: " + ms + " ms]\n\n";
       if (score < 85 || nucleos <= 2 || ramGB <= 2 || ms > 95) {
         diag.classList.add("diag-red");
-        diag.innerText = stats + "SU EQUIPO ES MUY LENTO: Le recomendamos usar los comandos pesados divididos en cuartos (/4.1, /4.2, /4.3, /4.4) como --dic/4.1 o supercombo/4.1 para que no se congele.";
+        diag.innerText = stats + "DIAGNOSTICO ROJO: Su equipo es muy lento. Le recomendamos usar los comandos pesados divididos en cuartos (/4.1, /4.2, /4.3, /4.4) como --dic/4.1 o supercombo/4.1 para que no se congele.";
       } else if (score < 165 || nucleos <= 4 || ramGB <= 4 || ms > 45) {
         diag.classList.add("diag-yellow");
-        diag.innerText = stats + "SU EQUIPO TIENE UNA VELOCIDAD MEDIA: Le recomendamos usar los comandos pesados divididos en mitades (/2.1 y /2.2) como --dic/2.1 y supercombo/2.1.";
+        diag.innerText = stats + "DIAGNOSTICO AMARILLO: Su equipo tiene una velocidad media. Le recomendamos usar los comandos pesados divididos en mitades (/2.1 y /2.2) como --dic/2.1 y supercombo/2.1.";
       } else {
         diag.classList.add("diag-green");
-        diag.innerText = stats + "SU EQUIPO TIENE POTENCIA ALTA (MARGEN SEGURO): Puede usar los comandos completos (--dic, supercombo, supercombo3, auto_k4) o las particiones sin riesgo de congelación.";
+        diag.innerText = stats + "DIAGNOSTICO VERDE: Su equipo tiene potencia alta (margen seguro). Puede usar tanto los comandos completos (--dic, supercombo, supercombo3, auto_k4) como las particiones sin riesgo de congelacion.";
       }
     }, 200);
   }, 100);
 }
 
-const ALFA_EN = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", ALFA_K = "KRYPTOSABCDEFGHIJLMNQUVWXZ";
-const K4 = "OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR";
-const termOut = document.getElementById("termOut"), cmdInput = document.getElementById("cmdInput");
-function printLine(t) { termOut.textContent += t + "\n"; termOut.scrollTop = termOut.scrollHeight; }
-function runPreset(c) { cmdInput.value = c; executeCommand(c); cmdInput.value = ""; cmdInput.focus(); }
-cmdInput.addEventListener("keydown", e => { if (e.key === "Enter" && cmdInput.value.trim()) { executeCommand(cmdInput.value.trim()); cmdInput.value = ""; } });
+var ALFA_EN = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+var ALFA_K = "KRYPTOSABCDEFGHIJLMNQUVWXZ";
+var K4 = "OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR";
+var termOut = document.getElementById("termOut");
+var cmdInput = document.getElementById("cmdInput");
 
-function atbash(t) { return t.toUpperCase().split("").map(c => { let i = ALFA_EN.indexOf(c); return i !== -1 ? ALFA_EN[25-i] : c; }).join(""); }
-function vigenere(t, k, enc=false, a=ALFA_EN) {
-  k = k.toUpperCase().replace(/[^A-Z]/g,"") || "K"; let out="", ki=0;
-  for (let c of t.toUpperCase()) { let i = a.indexOf(c); if (i!==-1) { let kv = Math.max(0, a.indexOf(k[ki%k.length])); out += a[(enc ? i+kv : i-kv+26)%26]; ki++; } else out += c; }
+function printLine(t) {
+  termOut.textContent += t + "\n";
+  termOut.scrollTop = termOut.scrollHeight;
+}
+
+function runPreset(c) {
+  cmdInput.value = c;
+  executeCommand(c);
+  cmdInput.value = "";
+  cmdInput.focus();
+}
+
+cmdInput.addEventListener("keydown", function(e) {
+  if (e.key === "Enter" && cmdInput.value.trim()) {
+    executeCommand(cmdInput.value.trim());
+    cmdInput.value = "";
+  }
+});
+
+function atbash(t) {
+  return t.toUpperCase().split("").map(function(c) {
+    var i = ALFA_EN.indexOf(c);
+    return i !== -1 ? ALFA_EN[25 - i] : c;
+  }).join("");
+}
+
+function vigenere(t, k, enc, a) {
+  a = a || ALFA_EN;
+  k = k.toUpperCase().replace(/[^A-Z]/g, "") || "K";
+  var out = "", ki = 0;
+  for (var idx = 0; idx < t.length; idx++) {
+    var c = t[idx].toUpperCase(), i = a.indexOf(c);
+    if (i !== -1) {
+      var kv = Math.max(0, a.indexOf(k[ki % k.length]));
+      out += a[(enc ? i + kv : i - kv + 26) % 26];
+      ki++;
+    } else out += c;
+  }
   return out;
 }
-function gronsfeld(t, k, enc=false) {
-  let d = k.replace(/[^0-9]/g,"").split("").map(Number); if (!d.length) d=[3,8,5,7]; let out="", ki=0;
-  for (let c of t.toUpperCase()) { let i = ALFA_EN.indexOf(c); if (i!==-1) { let v = d[ki%d.length]; out += ALFA_EN[(enc ? i+v : i-v+26)%26]; ki++; } else out += c; }
+
+function gronsfeld(t, k, enc) {
+  var d = k.replace(/[^0-9]/g, "").split("").map(Number);
+  if (!d.length) d =;
+  var out = "", ki = 0;
+  for (var idx = 0; idx < t.length; idx++) {
+    var c = t[idx].toUpperCase(), i = ALFA_EN.indexOf(c);
+    if (i !== -1) {
+      var v = d[ki % d.length];
+      out += ALFA_EN[(enc ? i + v : i - v + 26) % 26];
+      ki++;
+    } else out += c;
+  }
   return out;
 }
+
 function cicada29(raw) {
-  const U = {"ᚠ":"F","ᚢ":"U","ᚦ":"TH","ᚩ":"O","ᚱ":"R","ᚳ":"C","ᚷ":"G","ᚹ":"W","ᚻ":"H","ᚾ":"N","ᛁ":"I","ᛄ":"J","ᛇ":"EO","ᛈ":"P","ᛉ":"X","ᛋ":"S","ᛏ":"T","ᛒ":"B","ᛖ":"E","ᛗ":"M","ᛚ":"L","ᛝ":"NG","ᛟ":"OE","ᛞ":"D","ᚪ":"A","ᚫ":"AE","ᚣ":"Y","ᛡ":"IA","ᛠ":"EA"};
-  const G = ["F","U","TH","O","R","C","G","W","H","N","I","J","EO","P","X","S","T","B","E","M","L","NG","OE","D","A","AE","Y","IA","EA"];
-  let norm = raw.split("").map(ch => U[ch]||ch).join("").toUpperCase().replace(/K|Q/g,"C").replace(/V/g,"U").replace(/Z/g,"S"), tk=[];
-  for (let i=0; i<norm.length;) { if (i+1<norm.length && G.includes(norm.slice(i,i+2))) { tk.push(G.indexOf(norm.slice(i,i+2))); i+=2; } else if (G.includes(norm[i])) { tk.push(G.indexOf(norm[i])); i++; } else i++; }
-  let k =;
-  return "[Cicada29 Mod29 | Clave DIVINITY] -> " + tk.map((c, idx) => G[(c - k[idx%k.length] + 29)%29]).join("");
+  var U = {"ᚠ":"F","ᚢ":"U","ᚦ":"TH","ᚩ":"O","ᚱ":"R","ᚳ":"C","ᚷ":"G","ᚹ":"W","ᚻ":"H","ᚾ":"N","ᛁ":"I","ᛄ":"J","ᛇ":"EO","ᛈ":"P","ᛉ":"X","ᛋ":"S","ᛏ":"T","ᛒ":"B","ᛖ":"E","ᛗ":"M","ᛚ":"L","ᛝ":"NG","ᛟ":"OE","ᛞ":"D","ᚪ":"A","ᚫ":"AE","ᚣ":"Y","ᛡ":"IA","ᛠ":"EA"};
+  var G = ["F","U","TH","O","R","C","G","W","H","N","I","J","EO","P","X","S","T","B","E","M","L","NG","OE","D","A","AE","Y","IA","EA"];
+  var norm = raw.split("").map(function(ch) { return U[ch] || ch; }).join("").toUpperCase().replace(/K|Q/g, "C").replace(/V/g, "U").replace(/Z/g, "S");
+  var tk = [];
+  for (var i = 0; i < norm.length;) {
+    if (i + 1 < norm.length && G.indexOf(norm.slice(i, i + 2)) !== -1) { tk.push(G.indexOf(norm.slice(i, i + 2))); i += 2; }
+    else if (G.indexOf(norm[i]) !== -1) { tk.push(G.indexOf(norm[i])); i++; }
+    else i++;
+  }
+  var k =;
+  return "[Cicada29 Mod29 | Clave DIVINITY] -> " + tk.map(function(c, idx) { return G[(c - k[idx % k.length] + 29) % 29]; }).join("");
 }
 
 function executeCommand(rawCmd) {
   printLine("guest@mvsleeig:~$ " + rawCmd);
   if (rawCmd === "clear") { termOut.textContent = ""; return; }
-  let p = rawCmd.split(/\s+/);
+  var p = rawCmd.split(/\s+/);
   if (p[0] !== "mvsleeig") { printLine("Comando no reconocido. Escribe 'mvsleeig --help'."); return; }
-  if (p.includes("--help") || p.length < 3) {
-    printLine("MVSLEEIG v7.0 — COMANDOS POR CAPÍTULOS\nUSO: mvsleeig <texto|k4> <metodo> [clave] [es|en] [opciones]\nPARTICIONES SEGURAS:\n  * Mitades: /2.1 y /2.2 (ej: --dic/2.1, supercombo/2.1, auto_k4/2.1)\n  * Cuartos: /4.1, /4.2, /4.3 y /4.4 (ej: --dic/4.1, supercombo3/4.1)");
+  if (p.indexOf("--help") !== -1 || p.length < 3) {
+    printLine("MVSLEEIG v7.0 - COMANDOS POR CAPITULOS\nUSO: mvsleeig <texto|k4> <metodo> [clave] [es|en] [opciones]\nPARTICIONES SEGURAS:\n  * Mitades: /2.1 y /2.2 (ej: --dic/2.1, supercombo/2.1, auto_k4/2.1)\n  * Cuartos: /4.1, /4.2, /4.3 y /4.4 (ej: --dic/4.1, supercombo3/4.1)");
     return;
   }
-  let enc = p.includes("--encriptar"), dicFlag = p.find(x => x.startsWith("--dic"));
-  let args = p.slice(1).filter(x => !x.startsWith("--") && !/^-[0-9]+$/.test(x));
-  let txt = args[0].toLowerCase() === "k4" ? K4 : args[0], met = (args[1]||"").toLowerCase();
-  let cl = (args[2] && !["es","en"].includes(args[2].toLowerCase())) ? args[2] : "KRYPTOS";
+  var enc = p.indexOf("--encriptar") !== -1;
+  var dicFlag = p.find(function(x) { return x.indexOf("--dic") === 0; });
+  var args = p.slice(1).filter(function(x) { return x.indexOf("--") !== 0 && !/^-[0-9]+$/.test(x); });
+  var txt = args[0].toLowerCase() === "k4" ? K4 : args[0];
+  var met = (args[1] || "").toLowerCase();
+  var cl = (args[2] && ["es", "en"].indexOf(args[2].toLowerCase()) === -1) ? args[2] : "KRYPTOS";
   if (met === "atbash") printLine("[ATBASH] -> " + atbash(txt));
-  else if (met === "vigenere") printLine("[VIGENÈRE] -> " + vigenere(txt, cl, enc));
+  else if (met === "vigenere") printLine("[VIGENERE] -> " + vigenere(txt, cl, enc));
   else if (met === "quagmire") printLine("[QUAGMIRE III] -> " + vigenere(txt, cl, enc, ALFA_K));
-  else if (met === "gronsfeld") printLine(dicFlag && !enc ? `#1 | [Clave 3857] -> ${gronsfeld(txt, "3857", false)}` : `[GRONSFELD] -> ${gronsfeld(txt, cl, enc)}`);
+  else if (met === "gronsfeld") printLine(dicFlag && !enc ? "#1 | [Clave 3857] -> " + gronsfeld(txt, "3857", false) : "[GRONSFELD] -> " + gronsfeld(txt, cl, enc));
   else if (met === "cicada29") printLine(cicada29(txt));
-  else if (met.startsWith("supercombo") || met.startsWith("auto_k4") || met.startsWith("ataque_masivo")) {
-    printLine(`[*] Ejecutando ${met.toUpperCase()}...`);
-    printLine(`#1 | [VIG -> ATB | ${cl}] -> ${atbash(vigenere(txt, cl, false))}`);
-    printLine(`#2 | [QUAGMIRE | ${cl}] -> ${vigenere(txt, cl, false, ALFA_K)}`);
-  } else printLine("Método no reconocido. Escribe 'mvsleeig --help'.");
+  else if (met.indexOf("supercombo") === 0 || met.indexOf("auto_k4") === 0 || met.indexOf("ataque_masivo") === 0) {
+    printLine("[*] Ejecutando " + met.toUpperCase() + "...");
+    printLine("#1 | [VIG -> ATB | " + cl + "] -> " + atbash(vigenere(txt, cl, false)));
+    printLine("#2 | [QUAGMIRE | " + cl + "] -> " + vigenere(txt, cl, false, ALFA_K));
+  } else printLine("Metodo no reconocido. Escribe 'mvsleeig --help'.");
 }
 </script>
 </body>
