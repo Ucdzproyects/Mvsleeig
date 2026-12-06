@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MVSLEEIG v8.2 // K0_N3x :: 0x333</title>
+<title>MVSLEEIG v8.3 // K0_N3x :: 0x333</title>
 <style>
   body { background:#050505; color:#00ff41; font-family:"Courier New",monospace; margin:0; padding:18px; line-height:1.5; }
   .container { max-width:980px; margin:0 auto; border:1px solid #00ff41; padding:22px; background:#0a0a0a; box-shadow:0 0 25px rgba(0,255,65,0.15); }
@@ -42,7 +42,7 @@
 <body>
 <div class="container">
   <div class="runes">ᚠ ᚢ ᚦ ᚩ ᚱ ᚳ ᚷ ᚹ ᚻ ᚾ ᛁ ᛄ ᛇ ᛈ ᛉ ᛋ ᛏ ᛒ ᛖ ᛗ ᛚ ᛝ ᛟ ᛞ ᚪ ᚫ ᚣ ᛡ ᛠ</div>
-  <h1>[ MVSLEEIG v8.2 — TERMINAL UNIVERSAL ]</h1>
+  <h1>[ MVSLEEIG v8.3 — TERMINAL UNIVERSAL ]</h1>
   <div class="subtitle">SISTEMA POR CAPÍTULOS MULTIPLATAFORMA &bull; FIRMA: K0_N3x :: 0x333</div>
 
   <div class="neon-warning">
@@ -62,7 +62,7 @@
   </div>
   <div class="box">
     <h2>&gt; CONSOLA WEB INTERACTIVA MVSLEEIG (WINDOWS / ANDROID / iOS / MAC / LINUX)</h2>
-    <div class="terminal" id="termOut">MVSLEEIG Web Shell v8.2 [Modo Universal por Capítulos]
+    <div class="terminal" id="termOut">MVSLEEIG Web Shell v8.3 [Modo Universal por Capítulos]
 Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
 -----------------------------------------------------------------------------------------------
 </div>
@@ -133,7 +133,7 @@ cmdInput.addEventListener("keydown", function(e) { if (e.key === "Enter" && cmdI
 
 var DICC_ES = DICC_WEB.slice(), DICC_EN = DICC_WEB.slice(), SET_ES = new Set(DICC_ES), SET_EN = new Set(DICC_EN);
 async function sincronizarGitHub() {
-  termOut.textContent = "MVSLEEIG Web Shell v8.2 [Sincronizado con Ucdzproyects/Mvsleeig]\n[*] Descargando diccionarios reales (ES / EN) desde GitHub...\n";
+  termOut.textContent = "MVSLEEIG Web Shell v8.3 [Sincronizado con Ucdzproyects/Mvsleeig]\n[*] Descargando diccionarios reales (ES / EN) desde GitHub...\n";
   try {
     var resps = await Promise.all([
       fetch("./claves.txt?t=" + Date.now()),
@@ -153,7 +153,7 @@ async function sincronizarGitHub() {
       SET_EN = new Set(DICC_EN);
     }
     printLine("[OK] Conectado a GitHub -> Diccionario ES: " + DICC_ES.length + " claves | Diccionario EN: " + DICC_EN.length + " claves.\nEscribe 'mvsleeig --help' o usa --dic, --dic/2.1, --dic/4.1 con -5.\n-----------------------------------------------------------------------------------------------");
-  } catch (e) { printLine("[OK] Motor Web MVSLEEIG v8.2 listo.\n-----------------------------------------------------------------------------------------------"); }
+  } catch (e) { printLine("[OK] Motor Web MVSLEEIG v8.3 listo.\n-----------------------------------------------------------------------------------------------"); }
 }
 function atbash(t) { return t.toUpperCase().split("").map(function(c) { var i = ALFA_EN.indexOf(c); return i !== -1 ? ALFA_EN[25 - i] : c; }).join(""); }
 function cesar(t, shift, enc) { var s = enc ? (shift % 26) : ((26 - (shift % 26)) % 26); return t.toUpperCase().split("").map(function(c) { var i = ALFA_EN.indexOf(c); return i !== -1 ? ALFA_EN[(i + s) % 26] : c; }).join(""); }
@@ -204,7 +204,7 @@ async function executeCommand(rawCmd) {
   p = p.map(function(x) { return x.replace(/^"|"$/g, ""); });
   if (p[0] !== "mvsleeig") { printLine("Comando no reconocido. Escribe 'mvsleeig --help'."); return; }
   if (p.indexOf("--help") !== -1 || p.indexOf("-h") !== -1 || p.length < 3) {
-    printLine("MVSLEEIG v8.2 — MANUAL WEB UNIVERSAL\nUSO: mvsleeig <texto|k4> <metodo> [clave] [es|en] [-cantidad] [opciones]\nMETODOS: atbash, cesar, vigenere, quagmire, gronsfeld, polibio, cicada29, supercombo, auto_k4\nOPCIONES: --encriptar, --dic, --dic/2.1..2.2, --dic/4.1..4.4, --help");
+    printLine("MVSLEEIG v8.3 — MANUAL WEB UNIVERSAL\nUSO: mvsleeig <texto|k4> <metodo> [clave] [es|en] [-cantidad] [opciones]\nMETODOS: atbash, cesar, vigenere, quagmire, gronsfeld, polibio, cicada29, supercombo, auto_k4\nOPCIONES: --encriptar, --dic, --dic/2.1..2.2, --dic/4.1..4.4, --help");
     return;
   }
   var enc = p.indexOf("--encriptar") !== -1, dicFlag = p.find(function(x) { return x === "--dic" || x.indexOf("--dic/") === 0; });
@@ -226,16 +226,20 @@ async function executeCommand(rawCmd) {
     printLine("[*] MODO ENCRIPTACION | Clave: " + cl + " | Capas: " + met.toUpperCase() + "\n[*] Original:   " + txt + "\n[*] Encriptado: " + resEnc);
     return;
   }
-  if (dicFlag || met.indexOf("supercombo") === 0 || met.indexOf("auto_k4") === 0) {
+  var tieneClaveFija = (args[2] && ["es", "en"].indexOf(args[2].toLowerCase()) === -1);
+  if (dicFlag || (!tieneClaveFija && (met.indexOf("supercombo") === 0 || met.indexOf("auto_k4") === 0)) || tieneClaveFija && met.indexOf("supercombo") === 0) {
     var spec = (dicFlag && dicFlag.indexOf("/") !== -1) ? dicFlag.split("/")[1] : (met.indexOf("/") !== -1 ? met.split("/")[1] : null);
-    var esIngles = p.indexOf("en") !== -1; var baseLista = esIngles ? DICC_EN : DICC_ES; var poolClaves = particionarWeb(baseLista, spec);
-    printLine("[*] Iniciando ataque " + met.toUpperCase() + (spec ? " [Capitulo " + spec + "]" : "") + " sobre " + poolClaves.length + " claves...");
-    printLine("[*] Progreso: [####################] 100% (" + poolClaves.length + "/" + poolClaves.length + " claves)");
-    var hallazgos = [];
-    if (met === "gronsfeld") {
-      for (var num = 0; num <= 9999; num++) { var rNum = gronsfeld(txt, "" + num, false), evN = puntuarWeb(rNum); if (evN.pals.length > 0) hallazgos.push({ sc: evN.score, txt: rNum, ruta: "Gronsfeld [" + num + "]", pals: evN.pals }); }
-    } else {
-      for (var idx = 0; idx < poolClaves.length; idx++) {
+    var esIngles = p.indexOf("en") !== -1;
+    var baseLista = tieneClaveFija ? [cl.toUpperCase()] : (esIngles ? DICC_EN : DICC_ES);
+    var poolClaves = tieneClaveFija ? baseLista : particionarWeb(baseLista, spec);
+    var totalCl = poolClaves.length;
+    printLine("[*] Iniciando ataque " + met.toUpperCase() + (spec ? " [Capitulo " + spec + "]" : "") + " sobre " + totalCl + " claves...");
+    var lineProgIdx = termOut.textContent.length;
+    printLine("[*] Progreso: [....................] 0% (0/" + totalCl + " claves | 0 claves/s)");
+    var hallazgos = [], tStart = performance.now(), idx = 0, chunk = 4500;
+    while (idx < totalCl) {
+      var finChunk = Math.min(idx + chunk, totalCl);
+      for (; idx < finChunk; idx++) {
         var kCand = poolClaves[idx];
         var candidatos = [
           { txt: vigenere(txt, kCand, false), ruta: "[" + kCand + "] VIG" },
@@ -243,8 +247,20 @@ async function executeCommand(rawCmd) {
           { txt: atbash(vigenere(txt, kCand, false)), ruta: "[" + kCand + "] VIG -> ATB" },
           { txt: vigenere(atbash(txt), kCand, false), ruta: "[" + kCand + "] ATB -> VIG" }
         ];
-        for (var j = 0; j < candidatos.length; j++) { var ev = puntuarWeb(candidatos[j].txt); if (ev.pals.length > 0) hallazgos.push({ sc: ev.score, txt: candidatos[j].txt, ruta: candidatos[j].ruta, pals: ev.pals }); }
+        for (var j = 0; j < candidatos.length; j++) {
+          var ev = puntuarWeb(candidatos[j].txt);
+          if (ev.pals.length > 0) hallazgos.push({ sc: ev.score, txt: candidatos[j].txt, ruta: candidatos[j].ruta, pals: ev.pals });
+        }
       }
+      var segs = Math.max(0.01, (performance.now() - tStart) / 1000);
+      var vel = Math.round(idx / segs);
+      var pct = Math.round((idx / totalCl) * 100);
+      var llenos = Math.round((pct / 100) * 20);
+      var barra = "#".repeat(llenos) + ".".repeat(20 - llenos);
+      termOut.textContent = termOut.textContent.slice(0, lineProgIdx) + "[*] Progreso: [" + barra + "] " + pct + "% (" + idx + "/" + totalCl + " claves | " + vel + " claves/s)
+";
+      termOut.scrollTop = termOut.scrollHeight;
+      await new Promise(function(r) { setTimeout(r, 10); });
     }
     hallazgos.sort(function(a, b) { return b.sc - a.sc; });
     var limite = Math.min(topN, hallazgos.length);
