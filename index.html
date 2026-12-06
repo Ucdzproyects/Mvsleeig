@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MVSLEEIG v8.5 // K0_N3x :: 0x333</title>
+<title>MVSLEEIG v8.6 // K0_N3x :: 0x333</title>
 <style>
   body { background:#050505; color:#00ff41; font-family:"Courier New",monospace; margin:0; padding:18px; line-height:1.5; }
   .container { max-width:980px; margin:0 auto; border:1px solid #00ff41; padding:22px; background:#0a0a0a; box-shadow:0 0 25px rgba(0,255,65,0.15); }
@@ -102,13 +102,75 @@
   body.theme-purple .box { background: #0f041d !important; border-color: #86198f !important; }
   body.theme-purple .prompt, body.theme-purple .subtitle, body.theme-purple .runes { color: #f0abfc !important; }
   body.theme-purple .chip, body.theme-purple .btn { background: #2e084d !important; color: #f0abfc !important; border-color: #d946ef !important; }
+
+  .rainbow-dot {
+    background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red) !important;
+  }
+  .custom-panel {
+    position: fixed;
+    bottom: 62px;
+    right: 16px;
+    width: 280px;
+    background: rgba(8, 8, 8, 0.96);
+    border: 1px solid #00ff41;
+    border-radius: 12px;
+    padding: 14px;
+    z-index: 9999;
+    display: none;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.85);
+    color: #fff;
+    font-size: 0.82rem;
+  }
+  .custom-panel h4 {
+    margin: 0 0 10px 0;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #444;
+    padding-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .slider-group { margin-bottom: 10px; }
+  .slider-group label { display: block; margin-bottom: 4px; font-weight: bold; }
+  .hue-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 12px;
+    border-radius: 6px;
+    background: linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%);
+    outline: none;
+    cursor: pointer;
+    border: 1px solid #fff;
+  }
+  .hue-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #000;
+    cursor: pointer;
+    box-shadow: 0 0 6px #000;
+  }
+  .btn-reset-colors {
+    width: 100%;
+    background: #222;
+    color: #fff;
+    border: 1px solid #777;
+    padding: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.8rem;
+    border-radius: 6px;
+  }
+  .btn-reset-colors:hover { background: #444; }
 </style>
+
 
 </head>
 <body>
 <div class="container">
   <div class="runes">ᚠ ᚢ ᚦ ᚩ ᚱ ᚳ ᚷ ᚹ ᚻ ᚾ ᛁ ᛄ ᛇ ᛈ ᛉ ᛋ ᛏ ᛒ ᛖ ᛗ ᛚ ᛝ ᛟ ᛞ ᚪ ᚫ ᚣ ᛡ ᛠ</div>
-  <h1>[ MVSLEEIG v8.5 — TERMINAL UNIVERSAL ]</h1>
+  <h1>[ MVSLEEIG v8.6 — TERMINAL UNIVERSAL ]</h1>
   <div class="subtitle">SISTEMA POR CAPÍTULOS MULTIPLATAFORMA &bull; FIRMA: K0_N3x :: 0x333</div>
 
   <div class="neon-warning">
@@ -128,7 +190,7 @@
   </div>
   <div class="box">
     <h2>&gt; CONSOLA WEB INTERACTIVA MVSLEEIG (WINDOWS / ANDROID / iOS / MAC / LINUX)</h2>
-    <div class="terminal" id="termOut">MVSLEEIG Web Shell v8.5 [Modo Universal por Capítulos]
+    <div class="terminal" id="termOut">MVSLEEIG Web Shell v8.6 [Modo Universal por Capítulos]
 Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
 -----------------------------------------------------------------------------------------------
 </div>
@@ -157,7 +219,24 @@ Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
 
   <div class="footer">NO BUSQUES RESPUESTAS DONDE TODOS MIRAN &bull; K0_N3x :: 0x333</div>
 </div>
+<div class="custom-panel" id="customColorPanel">
+  <h4><span>&#127752; PERSONALIZAR ZONAS</span><span style="cursor:pointer;" onclick="toggleArcoiris()">[X]</span></h4>
+  <div class="slider-group">
+    <label for="hueZ1">1. Consola y Marcos:</label>
+    <input type="range" min="0" max="360" value="135" class="hue-slider" id="hueZ1" oninput="aplicarColorZona(1, this.value)">
+  </div>
+  <div class="slider-group">
+    <label for="hueZ2">2. Advertencia y PDF Lento:</label>
+    <input type="range" min="0" max="360" value="348" class="hue-slider" id="hueZ2" oninput="aplicarColorZona(2, this.value)">
+  </div>
+  <div class="slider-group">
+    <label for="hueZ3">3. Diagnóstico CPU / RAM:</label>
+    <input type="range" min="0" max="360" value="190" class="hue-slider" id="hueZ3" oninput="aplicarColorZona(3, this.value)">
+  </div>
+  <button class="btn-reset-colors" onclick="resetearPersonalizacion()">Restaurar colores originales</button>
+</div>
 <div class="theme-dock" title="Cambiar tema de pantalla">
+  <span class="theme-dot rainbow-dot" onclick="toggleArcoiris()" title="Personalizar colores (Arcoíris 3 zonas)"></span>
   <span class="theme-dot" style="background:#00ff41;" onclick="cambiarTema('')" title="Verde Matrix (Por defecto)"></span>
   <span class="theme-dot" style="background:#ffffff;" onclick="cambiarTema('theme-light')" title="Fondo Blanco (Modo Día)"></span>
   <span class="theme-dot" style="background:#00f0ff;" onclick="cambiarTema('theme-cyan')" title="Azul Ciber"></span>
@@ -165,7 +244,67 @@ Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
   <span class="theme-dot" style="background:#d946ef;" onclick="cambiarTema('theme-purple')" title="Púrpura K0_N3x"></span>
 </div>
 <script>
+function toggleArcoiris() {
+  var p = document.getElementById("customColorPanel");
+  p.style.display = (p.style.display === "block") ? "none" : "block";
+}
+
+function aplicarColorZona(zona, hue) {
+  document.body.className = "";
+  var cMain = "hsl(" + hue + ", 100%, 55%)";
+  var cLight = "hsl(" + hue + ", 100%, 75%)";
+  var cDark = "hsl(" + hue + ", 85%, 7%)";
+  var cBtn = "hsl(" + hue + ", 90%, 22%)";
+
+  if (zona == 1) {
+    document.body.style.color = cMain;
+    document.querySelectorAll(".container, .terminal, .term-input-row, .box").forEach(function(el) {
+      el.style.borderColor = cMain;
+    });
+    document.querySelectorAll(".prompt, .runes, .subtitle, .footer").forEach(function(el) {
+      el.style.color = cLight;
+    });
+    document.querySelectorAll(".chip, .btn").forEach(function(el) {
+      el.style.backgroundColor = cBtn;
+      el.style.borderColor = cMain;
+      el.style.color = cLight;
+    });
+  } else if (zona == 2) {
+    var w = document.querySelector(".neon-warning");
+    var wt = document.querySelector(".warn-title");
+    var wb = document.querySelector(".btn-red-pdf");
+    if (w) { w.style.borderColor = cMain; w.style.backgroundColor = cDark; w.style.color = cLight; w.style.boxShadow = "0 0 20px " + cMain; }
+    if (wt) { wt.style.color = cMain; wt.style.textShadow = "0 0 8px " + cMain; }
+    if (wb) { wb.style.backgroundColor = cMain; wb.style.borderColor = "#fff"; wb.style.color = "#000"; }
+  } else if (zona == 3) {
+    var b = document.querySelector(".bench-box");
+    var bh = b ? b.querySelector("h2") : null;
+    var bb = document.querySelector(".btn-bench");
+    var bf = document.getElementById("benchBarFill");
+    if (b) { b.style.borderColor = cMain; b.style.backgroundColor = cDark; b.style.color = cLight; }
+    if (bh) { bh.style.color = cMain; bh.style.borderBottomColor = cMain; }
+    if (bb) { bb.style.backgroundColor = cBtn; bb.style.borderColor = cMain; bb.style.color = cLight; }
+    if (bf) { bf.style.backgroundColor = cMain; }
+  }
+  try {
+    var cfg = JSON.parse(localStorage.getItem("mvsleeig_custom_hues") || "{}");
+    cfg["z" + zona] = hue;
+    localStorage.setItem("mvsleeig_custom_hues", JSON.stringify(cfg));
+    localStorage.removeItem("mvsleeig_theme");
+  } catch(e) {}
+}
+
+function resetearPersonalizacion() {
+  try {
+    localStorage.removeItem("mvsleeig_custom_hues");
+    localStorage.removeItem("mvsleeig_theme");
+  } catch(e) {}
+  location.reload();
+}
+
 function cambiarTema(clase) {
+  try { localStorage.removeItem("mvsleeig_custom_hues"); } catch(e) {}
+  document.querySelectorAll("[style]").forEach(function(el) { if (!el.classList.contains("theme-dot") && el.id !== "customColorPanel") el.removeAttribute("style"); });
   document.body.className = clase;
   try { localStorage.setItem("mvsleeig_theme", clase); } catch(e) {}
 }
@@ -173,6 +312,12 @@ function cambiarTema(clase) {
   try {
     var tGuardado = localStorage.getItem("mvsleeig_theme");
     if (tGuardado) document.body.className = tGuardado;
+    var hues = JSON.parse(localStorage.getItem("mvsleeig_custom_hues") || "null");
+    if (hues) {
+      if (hues.z1 !== undefined) { document.getElementById("hueZ1").value = hues.z1; aplicarColorZona(1, hues.z1); }
+      if (hues.z2 !== undefined) { document.getElementById("hueZ2").value = hues.z2; aplicarColorZona(2, hues.z2); }
+      if (hues.z3 !== undefined) { document.getElementById("hueZ3").value = hues.z3; aplicarColorZona(3, hues.z3); }
+    }
   } catch(e) {}
 })();
 
@@ -217,7 +362,7 @@ function runPreset(c) { cmdInput.value = c; executeCommand(c); cmdInput.value = 
 cmdInput.addEventListener("keydown", function(e) { if (e.key === "Enter" && cmdInput.value.trim()) { executeCommand(cmdInput.value.trim()); cmdInput.value = ""; } });
 
 async function sincronizarGitHub() {
-  termOut.textContent = "MVSLEEIG Web Shell v8.5 [Sincronizado con Ucdzproyects/Mvsleeig]\n[*] Descargando diccionarios reales (ES / EN) desde GitHub...\n";
+  termOut.textContent = "MVSLEEIG Web Shell v8.6 [Sincronizado con Ucdzproyects/Mvsleeig]\n[*] Descargando diccionarios reales (ES / EN) desde GitHub...\n";
   try {
     var resps = await Promise.all([fetch("./claves.txt?t=" + Date.now()), fetch("./dic_es.txt?t=" + Date.now()), fetch("./dic_en.txt?t=" + Date.now())]);
     if (resps[0].ok) {
@@ -226,8 +371,8 @@ async function sincronizarGitHub() {
     }
     if (resps[1].ok) { DICC_ES = (await resps[1].text()).split(/\r?\n/).filter(Boolean); SET_ES_ALL = new Set(DICC_ES); }
     if (resps[2].ok) { DICC_EN = Array.from(new Set(CLAVES_HISTORICAS.concat((await resps[2].text()).split(/\r?\n/).filter(Boolean)))); SET_EN_ALL = new Set(DICC_EN); }
-    printLine("[OK] Conectado a GitHub (v8.5) -> ES: " + DICC_ES.length + " claves | EN: " + DICC_EN.length + " claves.\nEscribe 'mvsleeig --help' o usa --dic, --dic/2.1, --dic/4.1 con -5.\n-----------------------------------------------------------------------------------------------");
-  } catch (e) { printLine("[OK] Motor Web MVSLEEIG v8.5 listo.\n-----------------------------------------------------------------------------------------------"); }
+    printLine("[OK] Conectado a GitHub (v8.6) -> ES: " + DICC_ES.length + " claves | EN: " + DICC_EN.length + " claves.\nEscribe 'mvsleeig --help' o usa --dic, --dic/2.1, --dic/4.1 con -5.\n-----------------------------------------------------------------------------------------------");
+  } catch (e) { printLine("[OK] Motor Web MVSLEEIG v8.6 listo.\n-----------------------------------------------------------------------------------------------"); }
 }
 
 function atbash(t) { return t.toUpperCase().split("").map(function(c) { var i = ALFA_EN.indexOf(c); return i !== -1 ? ALFA_EN[25 - i] : c; }).join(""); }
@@ -340,7 +485,7 @@ async function executeCommand(rawCmd) {
   p = p.map(function(x) { return x.replace(/^"|"$/g, ""); });
   if (p[0] !== "mvsleeig") { printLine("Comando no reconocido. Escribe 'mvsleeig --help'."); return; }
   if (p.indexOf("--help") !== -1 || p.indexOf("-h") !== -1 || p.length < 3) {
-    printLine("MVSLEEIG v8.5 — MANUAL WEB UNIVERSAL\nUSO: mvsleeig <texto|k4> <metodo> [clave] [es|en] [-cantidad] [opciones]\nMETODOS: atbash, cesar, vigenere, quagmire, transposicion, enigma, gronsfeld, polibio, cicada29, supercombo, auto_k4\nOPCIONES: --encriptar, --dic, --dic/2.1..2.2, --dic/4.1..4.4, --help");
+    printLine("MVSLEEIG v8.6 — MANUAL WEB UNIVERSAL\nUSO: mvsleeig <texto|k4> <metodo> [clave] [es|en] [-cantidad] [opciones]\nMETODOS: atbash, cesar, vigenere, quagmire, transposicion, enigma, gronsfeld, polibio, cicada29, supercombo, auto_k4\nOPCIONES: --encriptar, --dic, --dic/2.1..2.2, --dic/4.1..4.4, --help");
     return;
   }
   var enc = p.indexOf("--encriptar") !== -1, dicFlag = p.find(function(x) { return x === "--dic" || x.indexOf("--dic/") === 0; });
