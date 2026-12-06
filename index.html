@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MVSLEEIG v8.4 // K0_N3x :: 0x333</title>
+<title>MVSLEEIG v8.5 // K0_N3x :: 0x333</title>
 <style>
   body { background:#050505; color:#00ff41; font-family:"Courier New",monospace; margin:0; padding:18px; line-height:1.5; }
   .container { max-width:980px; margin:0 auto; border:1px solid #00ff41; padding:22px; background:#0a0a0a; box-shadow:0 0 25px rgba(0,255,65,0.15); }
@@ -37,12 +37,78 @@
   .btn { display:inline-block; background:#003b00; color:#00ff41; border:1px solid #00ff41; padding:8px 14px; text-decoration:none; font-weight:bold; margin:4px 6px 4px 0; }
   .btn:hover { background:#00ff41; color:#000; }
   .footer { text-align:center; margin-top:20px; font-size:0.85rem; color:#008f11; }
+
+  /* SELECTOR DE TEMAS FLOTANTE ABAJO A LA DERECHA */
+  .theme-dock {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: rgba(10, 10, 10, 0.92);
+    border: 1px solid #555;
+    padding: 8px 12px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 9999;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+  }
+  .theme-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .theme-dot:hover { transform: scale(1.25); }
+
+  /* TEMA BLANCO (MODO DIA) */
+  body.theme-light { background: #eef2f5 !important; color: #111827 !important; }
+  body.theme-light .container { background: #ffffff !important; border-color: #1f2937 !important; box-shadow: 0 4px 20px rgba(0,0,0,0.1) !important; }
+  body.theme-light .runes, body.theme-light .subtitle, body.theme-light .footer { color: #374151 !important; }
+  body.theme-light h1 { text-shadow: none !important; color: #0f172a !important; }
+  body.theme-light .box { background: #f8fafc !important; border-color: #94a3b8 !important; }
+  body.theme-light h2 { border-bottom-color: #cbd5e1 !important; color: #0f172a !important; }
+  body.theme-light .terminal { background: #f1f5f9 !important; color: #0f172a !important; border-color: #334155 !important; }
+  body.theme-light .term-input-row { background: #e2e8f0 !important; border-color: #334155 !important; }
+  body.theme-light .prompt { color: #0f172a !important; }
+  body.theme-light #cmdInput { color: #000000 !important; }
+  body.theme-light .chip, body.theme-light .btn { background: #e2e8f0 !important; color: #0f172a !important; border-color: #475569 !important; }
+  body.theme-light .chip:hover, body.theme-light .btn:hover { background: #0f172a !important; color: #ffffff !important; }
+  body.theme-light .bench-box { background: #e0f2fe !important; color: #0c4a6e !important; border-color: #0284c7 !important; }
+  body.theme-light .bench-box h2 { color: #0369a1 !important; }
+
+  /* TEMA AZUL CIBER */
+  body.theme-cyan { background: #020b12 !important; color: #00f0ff !important; }
+  body.theme-cyan .container, body.theme-cyan .terminal, body.theme-cyan .term-input-row { border-color: #00f0ff !important; background: #04131f !important; }
+  body.theme-cyan h1 { text-shadow: 0 0 10px #00f0ff !important; }
+  body.theme-cyan .box { background: #03101a !important; border-color: #007799 !important; }
+  body.theme-cyan .prompt, body.theme-cyan .subtitle, body.theme-cyan .runes { color: #67e8f9 !important; }
+  body.theme-cyan .chip, body.theme-cyan .btn { background: #002b3d !important; color: #00f0ff !important; border-color: #00f0ff !important; }
+
+  /* TEMA AMBAR RETRO */
+  body.theme-amber { background: #0d0800 !important; color: #ffb000 !important; }
+  body.theme-amber .container, body.theme-amber .terminal, body.theme-amber .term-input-row { border-color: #ffb000 !important; background: #140d00 !important; }
+  body.theme-amber h1 { text-shadow: 0 0 10px #ffb000 !important; }
+  body.theme-amber .box { background: #120b00 !important; border-color: #996600 !important; }
+  body.theme-amber .prompt, body.theme-amber .subtitle, body.theme-amber .runes { color: #ffd166 !important; }
+  body.theme-amber .chip, body.theme-amber .btn { background: #332200 !important; color: #ffb000 !important; border-color: #ffb000 !important; }
+
+  /* TEMA PURPURA K0_N3x */
+  body.theme-purple { background: #090212 !important; color: #e879f9 !important; }
+  body.theme-purple .container, body.theme-purple .terminal, body.theme-purple .term-input-row { border-color: #d946ef !important; background: #120524 !important; }
+  body.theme-purple h1 { text-shadow: 0 0 10px #d946ef !important; }
+  body.theme-purple .box { background: #0f041d !important; border-color: #86198f !important; }
+  body.theme-purple .prompt, body.theme-purple .subtitle, body.theme-purple .runes { color: #f0abfc !important; }
+  body.theme-purple .chip, body.theme-purple .btn { background: #2e084d !important; color: #f0abfc !important; border-color: #d946ef !important; }
 </style>
+
 </head>
 <body>
 <div class="container">
   <div class="runes">ᚠ ᚢ ᚦ ᚩ ᚱ ᚳ ᚷ ᚹ ᚻ ᚾ ᛁ ᛄ ᛇ ᛈ ᛉ ᛋ ᛏ ᛒ ᛖ ᛗ ᛚ ᛝ ᛟ ᛞ ᚪ ᚫ ᚣ ᛡ ᛠ</div>
-  <h1>[ MVSLEEIG v8.4 — TERMINAL UNIVERSAL ]</h1>
+  <h1>[ MVSLEEIG v8.5 — TERMINAL UNIVERSAL ]</h1>
   <div class="subtitle">SISTEMA POR CAPÍTULOS MULTIPLATAFORMA &bull; FIRMA: K0_N3x :: 0x333</div>
 
   <div class="neon-warning">
@@ -62,7 +128,7 @@
   </div>
   <div class="box">
     <h2>&gt; CONSOLA WEB INTERACTIVA MVSLEEIG (WINDOWS / ANDROID / iOS / MAC / LINUX)</h2>
-    <div class="terminal" id="termOut">MVSLEEIG Web Shell v8.4 [Modo Universal por Capítulos]
+    <div class="terminal" id="termOut">MVSLEEIG Web Shell v8.5 [Modo Universal por Capítulos]
 Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
 -----------------------------------------------------------------------------------------------
 </div>
@@ -91,7 +157,25 @@ Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
 
   <div class="footer">NO BUSQUES RESPUESTAS DONDE TODOS MIRAN &bull; K0_N3x :: 0x333</div>
 </div>
+<div class="theme-dock" title="Cambiar tema de pantalla">
+  <span class="theme-dot" style="background:#00ff41;" onclick="cambiarTema('')" title="Verde Matrix (Por defecto)"></span>
+  <span class="theme-dot" style="background:#ffffff;" onclick="cambiarTema('theme-light')" title="Fondo Blanco (Modo Día)"></span>
+  <span class="theme-dot" style="background:#00f0ff;" onclick="cambiarTema('theme-cyan')" title="Azul Ciber"></span>
+  <span class="theme-dot" style="background:#ffb000;" onclick="cambiarTema('theme-amber')" title="Ámbar Retro"></span>
+  <span class="theme-dot" style="background:#d946ef;" onclick="cambiarTema('theme-purple')" title="Púrpura K0_N3x"></span>
+</div>
 <script>
+function cambiarTema(clase) {
+  document.body.className = clase;
+  try { localStorage.setItem("mvsleeig_theme", clase); } catch(e) {}
+}
+(function() {
+  try {
+    var tGuardado = localStorage.getItem("mvsleeig_theme");
+    if (tGuardado) document.body.className = tGuardado;
+  } catch(e) {}
+})();
+
 function ejecutarTestHardware() {
   var barBg = document.getElementById("benchBarBg"), barFill = document.getElementById("benchBarFill"), diag = document.getElementById("diagResult");
   barBg.style.display = "block"; diag.style.display = "none"; barFill.style.width = "25%";
@@ -133,7 +217,7 @@ function runPreset(c) { cmdInput.value = c; executeCommand(c); cmdInput.value = 
 cmdInput.addEventListener("keydown", function(e) { if (e.key === "Enter" && cmdInput.value.trim()) { executeCommand(cmdInput.value.trim()); cmdInput.value = ""; } });
 
 async function sincronizarGitHub() {
-  termOut.textContent = "MVSLEEIG Web Shell v8.4 [Sincronizado con Ucdzproyects/Mvsleeig]\n[*] Descargando diccionarios reales (ES / EN) desde GitHub...\n";
+  termOut.textContent = "MVSLEEIG Web Shell v8.5 [Sincronizado con Ucdzproyects/Mvsleeig]\n[*] Descargando diccionarios reales (ES / EN) desde GitHub...\n";
   try {
     var resps = await Promise.all([fetch("./claves.txt?t=" + Date.now()), fetch("./dic_es.txt?t=" + Date.now()), fetch("./dic_en.txt?t=" + Date.now())]);
     if (resps[0].ok) {
@@ -142,8 +226,8 @@ async function sincronizarGitHub() {
     }
     if (resps[1].ok) { DICC_ES = (await resps[1].text()).split(/\r?\n/).filter(Boolean); SET_ES_ALL = new Set(DICC_ES); }
     if (resps[2].ok) { DICC_EN = Array.from(new Set(CLAVES_HISTORICAS.concat((await resps[2].text()).split(/\r?\n/).filter(Boolean)))); SET_EN_ALL = new Set(DICC_EN); }
-    printLine("[OK] Conectado a GitHub (v8.4) -> ES: " + DICC_ES.length + " claves | EN: " + DICC_EN.length + " claves.\nEscribe 'mvsleeig --help' o usa --dic, --dic/2.1, --dic/4.1 con -5.\n-----------------------------------------------------------------------------------------------");
-  } catch (e) { printLine("[OK] Motor Web MVSLEEIG v8.4 listo.\n-----------------------------------------------------------------------------------------------"); }
+    printLine("[OK] Conectado a GitHub (v8.5) -> ES: " + DICC_ES.length + " claves | EN: " + DICC_EN.length + " claves.\nEscribe 'mvsleeig --help' o usa --dic, --dic/2.1, --dic/4.1 con -5.\n-----------------------------------------------------------------------------------------------");
+  } catch (e) { printLine("[OK] Motor Web MVSLEEIG v8.5 listo.\n-----------------------------------------------------------------------------------------------"); }
 }
 
 function atbash(t) { return t.toUpperCase().split("").map(function(c) { var i = ALFA_EN.indexOf(c); return i !== -1 ? ALFA_EN[25 - i] : c; }).join(""); }
@@ -256,7 +340,7 @@ async function executeCommand(rawCmd) {
   p = p.map(function(x) { return x.replace(/^"|"$/g, ""); });
   if (p[0] !== "mvsleeig") { printLine("Comando no reconocido. Escribe 'mvsleeig --help'."); return; }
   if (p.indexOf("--help") !== -1 || p.indexOf("-h") !== -1 || p.length < 3) {
-    printLine("MVSLEEIG v8.4 — MANUAL WEB UNIVERSAL\nUSO: mvsleeig <texto|k4> <metodo> [clave] [es|en] [-cantidad] [opciones]\nMETODOS: atbash, cesar, vigenere, quagmire, transposicion, enigma, gronsfeld, polibio, cicada29, supercombo, auto_k4\nOPCIONES: --encriptar, --dic, --dic/2.1..2.2, --dic/4.1..4.4, --help");
+    printLine("MVSLEEIG v8.5 — MANUAL WEB UNIVERSAL\nUSO: mvsleeig <texto|k4> <metodo> [clave] [es|en] [-cantidad] [opciones]\nMETODOS: atbash, cesar, vigenere, quagmire, transposicion, enigma, gronsfeld, polibio, cicada29, supercombo, auto_k4\nOPCIONES: --encriptar, --dic, --dic/2.1..2.2, --dic/4.1..4.4, --help");
     return;
   }
   var enc = p.indexOf("--encriptar") !== -1, dicFlag = p.find(function(x) { return x === "--dic" || x.indexOf("--dic/") === 0; });
