@@ -220,7 +220,14 @@ Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
   <div class="footer">NO BUSQUES RESPUESTAS DONDE TODOS MIRAN &bull; K0_N3x :: 0x333</div>
 </div>
 <div class="custom-panel" id="customColorPanel">
-  <h4><span>&#127752; PERSONALIZAR ZONAS</span><span style="cursor:pointer;" onclick="toggleArcoiris()">[X]</span></h4>
+  <h4>
+    <span>&#127752; ZONAS</span>
+    <span style="display:inline-flex; align-items:center; gap:6px;">
+      <span onclick="setModoBaseArcoiris('dark')" title="Fondo Negro + Colores Fluorescentes" style="width:14px; height:14px; border-radius:50%; background:#050505; border:2px solid #00ff41; cursor:pointer; display:inline-block;"></span>
+      <span onclick="setModoBaseArcoiris('light')" title="Fondo Blanco + Colores Pastel" style="width:14px; height:14px; border-radius:50%; background:#ffffff; border:2px solid #333333; cursor:pointer; display:inline-block;"></span>
+      <span style="cursor:pointer; margin-left:4px;" onclick="toggleArcoiris()">[X]</span>
+    </span>
+  </h4>
   <div class="slider-group">
     <label for="hueZ1">1. Consola y Marcos:</label>
     <input type="range" min="0" max="360" value="135" class="hue-slider" id="hueZ1" oninput="aplicarColorZona(1, this.value)">
@@ -244,47 +251,74 @@ Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
   <span class="theme-dot" style="background:#d946ef;" onclick="cambiarTema('theme-purple')" title="Púrpura K0_N3x"></span>
 </div>
 <script>
+var modoArcoiris = "dark";
 function toggleArcoiris() {
   var p = document.getElementById("customColorPanel");
   p.style.display = (p.style.display === "block") ? "none" : "block";
 }
 
+function setModoBaseArcoiris(modo) {
+  modoArcoiris = modo;
+  try { localStorage.setItem("mvsleeig_arc_mode", modo); } catch(e) {}
+  aplicarColorZona(1, document.getElementById("hueZ1").value);
+  aplicarColorZona(2, document.getElementById("hueZ2").value);
+  aplicarColorZona(3, document.getElementById("hueZ3").value);
+}
+
 function aplicarColorZona(zona, hue) {
   document.body.className = "";
-  var cMain = "hsl(" + hue + ", 100%, 55%)";
-  var cLight = "hsl(" + hue + ", 100%, 75%)";
-  var cDark = "hsl(" + hue + ", 85%, 7%)";
-  var cBtn = "hsl(" + hue + ", 90%, 22%)";
+  var esPastel = (modoArcoiris === "light");
+  var cBorder = esPastel ? ("hsl(" + hue + ", 65%, 45%)") : ("hsl(" + hue + ", 100%, 55%)");
+  var cText   = esPastel ? ("hsl(" + hue + ", 75%, 24%)") : ("hsl(" + hue + ", 100%, 72%)");
+  var cBoxBg  = esPastel ? ("hsl(" + hue + ", 75%, 92%)") : ("hsl(" + hue + ", 85%, 7%)");
+  var cBtnBg  = esPastel ? ("hsl(" + hue + ", 70%, 84%)") : ("hsl(" + hue + ", 90%, 22%)");
+
+  if (esPastel) {
+    document.body.style.backgroundColor = "#f4f6f8";
+    document.querySelector(".container").style.backgroundColor = "#ffffff";
+    document.querySelector(".terminal").style.backgroundColor = "#f8fafc";
+    document.querySelector(".terminal").style.color = "#111827";
+    document.querySelector(".term-input-row").style.backgroundColor = "#e2e8f0";
+    document.getElementById("cmdInput").style.color = "#000000";
+  } else {
+    document.body.style.backgroundColor = "#050505";
+    document.querySelector(".container").style.backgroundColor = "#0a0a0a";
+    document.querySelector(".terminal").style.backgroundColor = "#020402";
+    document.querySelector(".terminal").style.color = cText;
+    document.querySelector(".term-input-row").style.backgroundColor = "#000000";
+    document.getElementById("cmdInput").style.color = "#ffffff";
+  }
 
   if (zona == 1) {
-    document.body.style.color = cMain;
+    document.body.style.color = cText;
     document.querySelectorAll(".container, .terminal, .term-input-row, .box").forEach(function(el) {
-      el.style.borderColor = cMain;
+      el.style.borderColor = cBorder;
+      if (el.classList.contains("box")) el.style.backgroundColor = cBoxBg;
     });
-    document.querySelectorAll(".prompt, .runes, .subtitle, .footer").forEach(function(el) {
-      el.style.color = cLight;
+    document.querySelectorAll(".prompt, .runes, .subtitle, .footer, h1, h2").forEach(function(el) {
+      if (!el.closest(".neon-warning") && !el.closest(".bench-box")) el.style.color = cText;
     });
     document.querySelectorAll(".chip, .btn").forEach(function(el) {
-      el.style.backgroundColor = cBtn;
-      el.style.borderColor = cMain;
-      el.style.color = cLight;
+      el.style.backgroundColor = cBtnBg;
+      el.style.borderColor = cBorder;
+      el.style.color = cText;
     });
   } else if (zona == 2) {
     var w = document.querySelector(".neon-warning");
     var wt = document.querySelector(".warn-title");
     var wb = document.querySelector(".btn-red-pdf");
-    if (w) { w.style.borderColor = cMain; w.style.backgroundColor = cDark; w.style.color = cLight; w.style.boxShadow = "0 0 20px " + cMain; }
-    if (wt) { wt.style.color = cMain; wt.style.textShadow = "0 0 8px " + cMain; }
-    if (wb) { wb.style.backgroundColor = cMain; wb.style.borderColor = "#fff"; wb.style.color = "#000"; }
+    if (w) { w.style.borderColor = cBorder; w.style.backgroundColor = cBoxBg; w.style.color = cText; w.style.boxShadow = esPastel ? "0 2px 10px rgba(0,0,0,0.1)" : ("0 0 20px " + cBorder); }
+    if (wt) { wt.style.color = cBorder; wt.style.textShadow = esPastel ? "none" : ("0 0 8px " + cBorder); }
+    if (wb) { wb.style.backgroundColor = cBorder; wb.style.borderColor = cText; wb.style.color = "#ffffff"; }
   } else if (zona == 3) {
     var b = document.querySelector(".bench-box");
     var bh = b ? b.querySelector("h2") : null;
     var bb = document.querySelector(".btn-bench");
     var bf = document.getElementById("benchBarFill");
-    if (b) { b.style.borderColor = cMain; b.style.backgroundColor = cDark; b.style.color = cLight; }
-    if (bh) { bh.style.color = cMain; bh.style.borderBottomColor = cMain; }
-    if (bb) { bb.style.backgroundColor = cBtn; bb.style.borderColor = cMain; bb.style.color = cLight; }
-    if (bf) { bf.style.backgroundColor = cMain; }
+    if (b) { b.style.borderColor = cBorder; b.style.backgroundColor = cBoxBg; b.style.color = cText; }
+    if (bh) { bh.style.color = cBorder; bh.style.borderBottomColor = cBorder; }
+    if (bb) { bb.style.backgroundColor = cBtnBg; bb.style.borderColor = cBorder; bb.style.color = cText; }
+    if (bf) { bf.style.backgroundColor = cBorder; }
   }
   try {
     var cfg = JSON.parse(localStorage.getItem("mvsleeig_custom_hues") || "{}");
@@ -297,6 +331,7 @@ function aplicarColorZona(zona, hue) {
 function resetearPersonalizacion() {
   try {
     localStorage.removeItem("mvsleeig_custom_hues");
+    localStorage.removeItem("mvsleeig_arc_mode");
     localStorage.removeItem("mvsleeig_theme");
   } catch(e) {}
   location.reload();
@@ -312,6 +347,7 @@ function cambiarTema(clase) {
   try {
     var tGuardado = localStorage.getItem("mvsleeig_theme");
     if (tGuardado) document.body.className = tGuardado;
+    var mArc = localStorage.getItem("mvsleeig_arc_mode"); if (mArc) modoArcoiris = mArc;
     var hues = JSON.parse(localStorage.getItem("mvsleeig_custom_hues") || "null");
     if (hues) {
       if (hues.z1 !== undefined) { document.getElementById("hueZ1").value = hues.z1; aplicarColorZona(1, hues.z1); }
