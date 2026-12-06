@@ -32,8 +32,14 @@ def generar_respaldo_completo():
     # 2. Crear README.md listo para compartir o subir a GitHub
     ruta_readme = os.path.join(carpeta_destino, "README.md")
     with open(ruta_readme, "w", encoding="utf-8") as f:
-        f.write(f"""# MVSLEEIG v5.6 — Suite de Criptoanalisis y Cifrado Multicapa
+        f.write(f"""# MVSLEEIG v8.6 — Suite de Criptoanalisis y Cifrado Multicapa
 Actualizado automaticamente el: {fecha}
+
+## 🌐 CONSOLA WEB INTERACTIVA (SIN INSTALAR NADA)
+👉 **https://ucdzproyects.github.io/Mvsleeig/**
+
+> **Te recomiendo muchísimo usarlo:** No hace falta que descargues ni instales el código en Linux. Aquí tienes una consola web interactiva lista para usar en Windows, Android, iOS, macOS o Linux, con test de velocidad CPU/RAM y variantes de comandos por partes (`/2.1..2.2` y `/4.1..4.4`) por si tu dispositivo no soporta los comandos pesados.
+
 
 ## Caracteristicas principales
 - **13 algoritmos clasicos e historicos:** Vigenere, Autokey, Quagmire III, Cesar, Atbash, Transposicion Columnar, Playfair, Hill 2x2, Bifid, Porta, Enigma M3, Gronsfeld y Polibio 5x5.

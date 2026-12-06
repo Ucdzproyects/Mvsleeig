@@ -240,6 +240,10 @@ Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
     <label for="hueZ3">3. Diagnóstico CPU / RAM:</label>
     <input type="range" min="0" max="360" value="190" class="hue-slider" id="hueZ3" oninput="aplicarColorZona(3, this.value)">
   </div>
+  <div class="slider-group">
+    <label for="hueZ4">4. Color del Fondo:</label>
+    <input type="range" min="0" max="360" value="220" class="hue-slider" id="hueZ4" oninput="aplicarColorZona(4, this.value)">
+  </div>
   <button class="btn-reset-colors" onclick="resetearPersonalizacion()">Restaurar colores originales</button>
 </div>
 <div class="theme-dock" title="Cambiar tema de pantalla">
@@ -263,6 +267,9 @@ function setModoBaseArcoiris(modo) {
   aplicarColorZona(1, document.getElementById("hueZ1").value);
   aplicarColorZona(2, document.getElementById("hueZ2").value);
   aplicarColorZona(3, document.getElementById("hueZ3").value);
+  if (document.getElementById("hueZ4")) aplicarColorZona(4, document.getElementById("hueZ4").value);
+  if (document.getElementById("hueZ4")) aplicarColorZona(4, document.getElementById("hueZ4").value);
+  if (document.getElementById("hueZ4")) aplicarColorZona(4, document.getElementById("hueZ4").value);
 }
 
 function aplicarColorZona(zona, hue) {
@@ -319,6 +326,13 @@ function aplicarColorZona(zona, hue) {
     if (bh) { bh.style.color = cBorder; bh.style.borderBottomColor = cBorder; }
     if (bb) { bb.style.backgroundColor = cBtnBg; bb.style.borderColor = cBorder; bb.style.color = cText; }
     if (bf) { bf.style.backgroundColor = cBorder; }
+  } else if (zona == 4) {
+    var bgExt = esPastel ? ("hsl(" + hue + ", 55%, 88%)") : ("hsl(" + hue + ", 70%, 6%)");
+    var bgCont = esPastel ? ("hsl(" + hue + ", 65%, 95%)") : ("hsl(" + hue + ", 65%, 10%)");
+    var bgTerm = esPastel ? ("hsl(" + hue + ", 50%, 91%)") : ("hsl(" + hue + ", 75%, 4%)");
+    document.body.style.backgroundColor = bgExt;
+    document.querySelector(".container").style.backgroundColor = bgCont;
+    document.querySelector(".terminal").style.backgroundColor = bgTerm;
   }
   try {
     var cfg = JSON.parse(localStorage.getItem("mvsleeig_custom_hues") || "{}");
@@ -353,6 +367,9 @@ function cambiarTema(clase) {
       if (hues.z1 !== undefined) { document.getElementById("hueZ1").value = hues.z1; aplicarColorZona(1, hues.z1); }
       if (hues.z2 !== undefined) { document.getElementById("hueZ2").value = hues.z2; aplicarColorZona(2, hues.z2); }
       if (hues.z3 !== undefined) { document.getElementById("hueZ3").value = hues.z3; aplicarColorZona(3, hues.z3); }
+      if (hues.z4 !== undefined && document.getElementById("hueZ4")) { document.getElementById("hueZ4").value = hues.z4; aplicarColorZona(4, hues.z4); }
+      if (hues.z4 !== undefined && document.getElementById("hueZ4")) { document.getElementById("hueZ4").value = hues.z4; aplicarColorZona(4, hues.z4); }
+      if (hues.z4 !== undefined && document.getElementById("hueZ4")) { document.getElementById("hueZ4").value = hues.z4; aplicarColorZona(4, hues.z4); }
     }
   } catch(e) {}
 })();
