@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MVSLEEIG v7.0 // K0_N3x :: 0x333</title>
+<title>MVSLEEIG v8.0 // K0_N3x :: 0x333</title>
 <style>
   body { background:#050505; color:#00ff41; font-family:"Courier New",monospace; margin:0; padding:18px; line-height:1.5; }
   .container { max-width:980px; margin:0 auto; border:1px solid #00ff41; padding:22px; background:#0a0a0a; box-shadow:0 0 25px rgba(0,255,65,0.15); }
@@ -42,7 +42,7 @@
 <body>
 <div class="container">
   <div class="runes">ᚠ ᚢ ᚦ ᚩ ᚱ ᚳ ᚷ ᚹ ᚻ ᚾ ᛁ ᛄ ᛇ ᛈ ᛉ ᛋ ᛏ ᛒ ᛖ ᛗ ᛚ ᛝ ᛟ ᛞ ᚪ ᚫ ᚣ ᛡ ᛠ</div>
-  <h1>[ MVSLEEIG v7.0 — TERMINAL UNIVERSAL ]</h1>
+  <h1>[ MVSLEEIG v8.0 — TERMINAL UNIVERSAL ]</h1>
   <div class="subtitle">SISTEMA POR CAPÍTULOS MULTIPLATAFORMA &bull; FIRMA: K0_N3x :: 0x333</div>
 
   <div class="neon-warning">
@@ -62,7 +62,7 @@
   </div>
   <div class="box">
     <h2>&gt; CONSOLA WEB INTERACTIVA MVSLEEIG (WINDOWS / ANDROID / iOS / MAC / LINUX)</h2>
-    <div class="terminal" id="termOut">MVSLEEIG Web Shell v7.0 [Modo Universal por Capítulos]
+    <div class="terminal" id="termOut">MVSLEEIG Web Shell v8.0 [Modo Universal por Capítulos]
 Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
 -----------------------------------------------------------------------------------------------
 </div>
@@ -93,6 +93,7 @@ Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
 </div>
 
 <script src="https://jsdelivr.net"></script>
+<script src="https://jsdelivr.net"></script>
 <script>
 function ejecutarTestHardware() {
   var barBg = document.getElementById("benchBarBg");
@@ -101,38 +102,30 @@ function ejecutarTestHardware() {
   barBg.style.display = "block";
   diag.style.display = "none";
   barFill.style.width = "25%";
-
   setTimeout(function() {
     var nucleos = navigator.hardwareConcurrency || 2;
     var ramGB = navigator.deviceMemory || 4;
     var t0 = performance.now();
-    var acc = 0;
-    var arr = new Array(250000);
-    for (var i = 0; i < 250000; i++) {
-      acc = (acc + ((i * 17 + 23) % 29)) ^ (i & 255);
-      arr[i] = acc;
-    }
+    var acc = 0, arr = new Array(250000);
+    for (var i = 0; i < 250000; i++) { acc = (acc + ((i * 17 + 23) % 29)) ^ (i & 255); arr[i] = acc; }
     barFill.style.width = "70%";
-    for (var j = 0; j < 150000; j++) {
-      acc = (acc * 31 + arr[j % 250000]) % 1000003;
-    }
+    for (var j = 0; j < 150000; j++) { acc = (acc * 31 + arr[j % 250000]) % 1000003; }
     var ms = Math.round(performance.now() - t0);
     barFill.style.width = "100%";
     var score = (nucleos * 18) + (ramGB * 12) - (ms * 0.6);
-
     setTimeout(function() {
       diag.style.display = "block";
       diag.className = "diag-result";
       var stats = "[Nucleos: " + nucleos + " | RAM est.: " + ramGB + " GB | Tiempo CPU/RAM: " + ms + " ms]\n\n";
       if (score < 85 || nucleos <= 2 || ramGB <= 2 || ms > 95) {
         diag.classList.add("diag-red");
-        diag.innerText = stats + "DIAGNOSTICO ROJO: Su equipo es muy lento. Le recomendamos usar los comandos pesados divididos en cuartos (/4.1, /4.2, /4.3, /4.4) como --dic/4.1 o supercombo/4.1 para que no se congele.";
+        diag.innerText = stats + "DIAGNOSTICO ROJO: Su equipo es muy lento. Use particiones en cuartos (/4.1, /4.2, /4.3, /4.4).";
       } else if (score < 165 || nucleos <= 4 || ramGB <= 4 || ms > 45) {
         diag.classList.add("diag-yellow");
-        diag.innerText = stats + "DIAGNOSTICO AMARILLO: Su equipo tiene una velocidad media. Le recomendamos usar los comandos pesados divididos en mitades (/2.1 y /2.2) como --dic/2.1 y supercombo/2.1.";
+        diag.innerText = stats + "DIAGNOSTICO AMARILLO: Velocidad media. Use particiones en mitades (/2.1 y /2.2).";
       } else {
         diag.classList.add("diag-green");
-        diag.innerText = stats + "DIAGNOSTICO VERDE: Su equipo tiene potencia alta (margen seguro). Puede usar tanto los comandos completos (--dic, supercombo, supercombo3, auto_k4) como las particiones sin riesgo de congelacion.";
+        diag.innerText = stats + "DIAGNOSTICO VERDE: Potencia alta con margen seguro. Puede usar comandos completos o por partes.";
       }
     }, 200);
   }, 100);
@@ -140,8 +133,7 @@ function ejecutarTestHardware() {
 
 var termOut = document.getElementById("termOut");
 var cmdInput = document.getElementById("cmdInput");
-var pyodideReady = false;
-var pyodide = null;
+var pyodide = null, pyReady = false;
 
 function printLine(t) {
   termOut.textContent += t + "\n";
@@ -162,53 +154,46 @@ cmdInput.addEventListener("keydown", function(e) {
   }
 });
 
-async function iniciarMotorPython() {
-  printLine("[*] Conectando consola web con el repositorio GitHub (Ucdzproyects/Mvsleeig)...");
-  printLine("[*] Cargando motor Python real en el navegador (espera unos segundos)...");
+async function conectarGitHubPython() {
+  termOut.textContent = "MVSLEEIG Web Shell v8.0 [Motor Python Real Conectado a GitHub]\n";
+  printLine("[*] Descargando codigo real desde Ucdzproyects/Mvsleeig...");
   try {
     pyodide = await loadPyodide();
-    var files = ["mvsleeig.py", "combinador.py", "moderno.py", "libros_rk.py", "k4.txt", "claves.txt"];
     pyodide.FS.mkdirTree("/etc/mvsleeig");
-    for (var i = 0; i < files.length; i++) {
-      var resp = await fetch("./" + files[i] + "?v=" + Date.now());
-      if (resp.ok) {
-        var txt = await resp.text();
-        pyodide.FS.writeFile("/etc/mvsleeig/" + files[i], txt);
-      }
+    var archivos = ["mvsleeig.py", "combinador.py", "moderno.py", "libros_rk.py", "k4.txt", "claves.txt"];
+    for (var i = 0; i < archivos.length; i++) {
+      var r = await fetch("./" + archivos[i] + "?t=" + Date.now());
+      if (r.ok) pyodide.FS.writeFile("/etc/mvsleeig/" + archivos[i], await r.text());
     }
     await pyodide.runPythonAsync(
-      "import sys, os, io\n" +
+      "import sys, os\n" +
       "sys.path.insert(0, '/etc/mvsleeig')\n" +
       "os.makedirs('/usr/share/dict', exist_ok=True)\n" +
-      "palabras_web = 'HOLA\\nMUNDO\\nATLAS\\nSOMBRA\\nTESORO\\nCLAVE\\nSECRETO\\nCURIOSIDAD\\nNOSVEMOS\\nPARQUE\\nMISION\\nCUMPLIDA\\nENIGMA\\nCODIGO\\nHISTORIA\\nCIENCIA\\nLINUX\\nPYTHON\\nKRYPTOS\\nPALIMPSEST\\nABSCISSA\\nEAST\\nNORTHEAST\\nBERLIN\\nCLOCK\\nSHADOW\\nLUCID\\nMEMORY\\nWELCOME\\nPILGRIM\\nGREAT\\nJOURNEY\\nDIVINITY\\nFIRFUMFERENFE\\nTOTIENT\\nPRIMES\\nINSTAR\\nHACKING\\nMASTER\\nSECRET\\nPROJECT\\nREADY\\nLAUNCH\\nHIDDEN\\nVAULT\\nSUBMARINE\\nATTACK\\nDAWN\\nSECTOR\\nSEVEN\\nWOLF\\n'\n" +
-      "open('/usr/share/dict/spanish', 'w').write(palabras_web)\n" +
-      "open('/usr/share/dict/american-english-huge', 'w').write(palabras_web)\n"
+      "dic_base = 'HOLA\\nMUNDO\\nATLAS\\nSOMBRA\\nTESORO\\nCLAVE\\nSECRETO\\nCURIOSIDAD\\nNOSVEMOS\\nPARQUE\\nMISION\\nCUMPLIDA\\nENIGMA\\nCODIGO\\nHISTORIA\\nCIENCIA\\nLINUX\\nPYTHON\\nKRYPTOS\\nPALIMPSEST\\nABSCISSA\\nEAST\\nNORTHEAST\\nBERLIN\\nCLOCK\\nSHADOW\\nLUCID\\nMEMORY\\nWELCOME\\nPILGRIM\\nGREAT\\nJOURNEY\\nDIVINITY\\nFIRFUMFERENFE\\nTOTIENT\\nPRIMES\\nINSTAR\\nHACKING\\nMASTER\\nSECRET\\nPROJECT\\nREADY\\nLAUNCH\\nHIDDEN\\nVAULT\\nSUBMARINE\\nATTACK\\nDAWN\\nSECTOR\\nSEVEN\\nWOLF\\n'\n" +
+      "open('/usr/share/dict/spanish', 'w').write(dic_base)\n" +
+      "open('/usr/share/dict/american-english-huge', 'w').write(dic_base)\n"
     );
-    pyodideReady = true;
-    printLine("[OK] Motor Python MVSLEEIG conectado directamente a GitHub. Ya puedes usar todos los comandos reales (-5, --dic, --dic/4.1, supercombo/2.1, --encriptar, etc.).\n");
-  } catch (err) {
-    printLine("[!] Error cargando Python Web: " + err);
+    pyReady = true;
+    printLine("[OK] Conectado a GitHub (v8.0). Ya puedes ejecutar comandos reales con barra de progreso y resultados (-5, -10).\n-----------------------------------------------------------------------------------------------");
+  } catch (e) {
+    printLine("[!] Error conectando motor Python: " + e);
   }
 }
 
 async function executeCommand(rawCmd) {
   printLine("guest@mvsleeig:~$ " + rawCmd);
   if (rawCmd === "clear") { termOut.textContent = ""; return; }
-  if (!pyodideReady) {
-    printLine("[!] El motor Python aun se esta cargando desde GitHub. Espera 3 segundos...");
-    return;
-  }
+  if (!pyReady) { printLine("[!] Espera unos segundos a que termine de cargar Python desde GitHub..."); return; }
   var parts = rawCmd.match(/(?:[^\s"]+|"[^"]*")+/g) || [];
   parts = parts.map(function(p) { return p.replace(/^"|"$/g, ""); });
-  if (parts[0] !== "mvsleeig") {
-    printLine("Comando no reconocido. Escribe 'mvsleeig --help'.");
-    return;
-  }
-  var argvJson = JSON.stringify(parts);
+  if (parts[0] !== "mvsleeig") { printLine("Comando no reconocido. Escribe 'mvsleeig --help'."); return; }
+
+  await new Promise(function(r) { setTimeout(r, 30); });
+  var argvStr = JSON.stringify(parts);
   try {
-    var salida = await pyodide.runPythonAsync(
+    var out = await pyodide.runPythonAsync(
       "import sys, io, json, importlib.machinery, importlib.util\n" +
-      "sys.argv = json.loads( + argvJson + )
+      "sys.argv = json.loads( + argvStr + )
 " +
       "buf = io.StringIO()
 " +
@@ -232,23 +217,23 @@ async function executeCommand(rawCmd) {
 " +
       "    pass
 " +
-      "except Exception as e:
+      "except Exception as ex:
 " +
-      "    print('[Error]:', e)
+      "    print('[Error]:', ex)
 " +
       "finally:
 " +
       "    sys.stdout = old_out
 " +
-      "buf.getvalue()"
+      "buf.getvalue().replace('\r', '\n')"
     );
-    printLine(salida.trim());
-  } catch (e) {
-    printLine("[Error de ejecucion]: " + e);
+    printLine(out.trim());
+  } catch (err) {
+    printLine("[Error]: " + err);
   }
 }
 
-window.addEventListener("load", iniciarMotorPython);
+window.addEventListener("load", conectarGitHubPython);
 </script>
 </body>
 </html>
