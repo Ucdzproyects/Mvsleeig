@@ -93,7 +93,7 @@ Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
 </div>
 
 <script src="https://jsdelivr.net"></script>
-<script src="https://jsdelivr.net"></script>
+<script src="https://jsdelivr.net"></script><script src="https://jsdelivr.net"></script>
 <script>
 function ejecutarTestHardware() {
   var barBg = document.getElementById("benchBarBg");
@@ -165,16 +165,13 @@ async function conectarGitHubPython() {
       var r = await fetch("./" + archivos[i] + "?t=" + Date.now());
       if (r.ok) pyodide.FS.writeFile("/etc/mvsleeig/" + archivos[i], await r.text());
     }
-    await pyodide.runPythonAsync(
-      "import sys, os\n" +
-      "sys.path.insert(0, '/etc/mvsleeig')\n" +
-      "os.makedirs('/usr/share/dict', exist_ok=True)\n" +
-      "dic_base = 'HOLA\\nMUNDO\\nATLAS\\nSOMBRA\\nTESORO\\nCLAVE\\nSECRETO\\nCURIOSIDAD\\nNOSVEMOS\\nPARQUE\\nMISION\\nCUMPLIDA\\nENIGMA\\nCODIGO\\nHISTORIA\\nCIENCIA\\nLINUX\\nPYTHON\\nKRYPTOS\\nPALIMPSEST\\nABSCISSA\\nEAST\\nNORTHEAST\\nBERLIN\\nCLOCK\\nSHADOW\\nLUCID\\nMEMORY\\nWELCOME\\nPILGRIM\\nGREAT\\nJOURNEY\\nDIVINITY\\nFIRFUMFERENFE\\nTOTIENT\\nPRIMES\\nINSTAR\\nHACKING\\nMASTER\\nSECRET\\nPROJECT\\nREADY\\nLAUNCH\\nHIDDEN\\nVAULT\\nSUBMARINE\\nATTACK\\nDAWN\\nSECTOR\\nSEVEN\\nWOLF\\n'\n" +
-      "open('/usr/share/dict/spanish', 'w').write(dic_base)\n" +
-      "open('/usr/share/dict/american-english-huge', 'w').write(dic_base)\n"
-    );
+    var dicBase = "HOLA\nMUNDO\nATLAS\nSOMBRA\nTESORO\nCLAVE\nSECRETO\nCURIOSIDAD\nNOSVEMOS\nPARQUE\nMISION\nCUMPLIDA\nENIGMA\nCODIGO\nHISTORIA\nCIENCIA\nLINUX\nPYTHON\nKRYPTOS\nPALIMPSEST\nABSCISSA\nEAST\nNORTHEAST\nBERLIN\nCLOCK\nSHADOW\nLUCID\nMEMORY\nWELCOME\nPILGRIM\nGREAT\nJOURNEY\nDIVINITY\nFIRFUMFERENFE\nTOTIENT\nPRIMES\nINSTAR\nHACKING\nMASTER\nSECRET\nPROJECT\nREADY\nLAUNCH\nHIDDEN\nVAULT\nSUBMARINE\nATTACK\nDAWN\nSECTOR\nSEVEN\nWOLF\n";
+    pyodide.FS.mkdirTree("/usr/share/dict");
+    pyodide.FS.writeFile("/usr/share/dict/spanish", dicBase);
+    pyodide.FS.writeFile("/usr/share/dict/american-english-huge", dicBase);
+    await pyodide.runPythonAsync("import sys; sys.path.insert(0, '/etc/mvsleeig')");
     pyReady = true;
-    printLine("[OK] Conectado a GitHub (v8.0). Ya puedes ejecutar comandos reales con barra de progreso y resultados (-5, -10).\n-----------------------------------------------------------------------------------------------");
+    printLine("[OK] Conectado a GitHub (v8.0). Ya puedes usar comandos reales (-5, --dic, --dic/4.1, supercombo/2.1, --encriptar).\n-----------------------------------------------------------------------------------------------");
   } catch (e) {
     printLine("[!] Error conectando motor Python: " + e);
   }
@@ -189,43 +186,27 @@ async function executeCommand(rawCmd) {
   if (parts[0] !== "mvsleeig") { printLine("Comando no reconocido. Escribe 'mvsleeig --help'."); return; }
 
   await new Promise(function(r) { setTimeout(r, 30); });
-  var argvStr = JSON.stringify(parts);
+  pyodide.globals.set("WEB_ARGV", pyodide.toPy(parts));
   try {
     var out = await pyodide.runPythonAsync(
-      "import sys, io, json, importlib.machinery, importlib.util\n" +
-      "sys.argv = json.loads( + argvStr + )
-" +
-      "buf = io.StringIO()
-" +
-      "old_out = sys.stdout
-" +
-      "sys.stdout = buf
-" +
-      "try:
-" +
-      "    loader = importlib.machinery.SourceFileLoader('mvs_web', '/etc/mvsleeig/mvsleeig.py')
-" +
-      "    spec = importlib.util.spec_from_loader('mvs_web', loader)
-" +
-      "    mvs_web = importlib.util.module_from_spec(spec)
-" +
-      "    loader.exec_module(mvs_web)
-" +
-      "    mvs_web.main()
-" +
-      "except SystemExit:
-" +
-      "    pass
-" +
-      "except Exception as ex:
-" +
-      "    print('[Error]:', ex)
-" +
-      "finally:
-" +
-      "    sys.stdout = old_out
-" +
-      "buf.getvalue().replace('\r', '\n')"
+      "import sys, io, importlib.machinery, importlib.util\n" +
+      "sys.argv = list(WEB_ARGV)\n" +
+      "buf = io.StringIO()\n" +
+      "old_out = sys.stdout\n" +
+      "sys.stdout = buf\n" +
+      "try:\n" +
+      "    loader = importlib.machinery.SourceFileLoader('mvs_web', '/etc/mvsleeig/mvsleeig.py')\n" +
+      "    spec = importlib.util.spec_from_loader('mvs_web', loader)\n" +
+      "    mvs_web = importlib.util.module_from_spec(spec)\n" +
+      "    loader.exec_module(mvs_web)\n" +
+      "    mvs_web.main()\n" +
+      "except SystemExit:\n" +
+      "    pass\n" +
+      "except Exception as ex:\n" +
+      "    print('[Error]:', ex)\n" +
+      "finally:\n" +
+      "    sys.stdout = old_out\n" +
+      "buf.getvalue().replace('\\r', '\\n')"
     );
     printLine(out.trim());
   } catch (err) {
