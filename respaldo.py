@@ -18,6 +18,8 @@ def generar_respaldo_completo():
         "moderno.py": "/etc/mvsleeig/moderno.py",
         "libros_rk.py": "/etc/mvsleeig/libros_rk.py",
         "index.html": "/etc/mvsleeig/index.html",
+        "dic_es.txt": "/etc/mvsleeig/dic_es.txt",
+        "dic_en.txt": "/etc/mvsleeig/dic_en.txt",
         "respaldo.py": "/etc/mvsleeig/respaldo.py",
         "k4.txt": "/etc/mvsleeig/k4.txt",
         "claves.txt": "/etc/mvsleeig/claves.txt"
