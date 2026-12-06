@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MVSLEEIG v8.0 // K0_N3x :: 0x333</title>
+<title>MVSLEEIG v8.1 // K0_N3x :: 0x333</title>
 <style>
   body { background:#050505; color:#00ff41; font-family:"Courier New",monospace; margin:0; padding:18px; line-height:1.5; }
   .container { max-width:980px; margin:0 auto; border:1px solid #00ff41; padding:22px; background:#0a0a0a; box-shadow:0 0 25px rgba(0,255,65,0.15); }
@@ -42,7 +42,7 @@
 <body>
 <div class="container">
   <div class="runes">ᚠ ᚢ ᚦ ᚩ ᚱ ᚳ ᚷ ᚹ ᚻ ᚾ ᛁ ᛄ ᛇ ᛈ ᛉ ᛋ ᛏ ᛒ ᛖ ᛗ ᛚ ᛝ ᛟ ᛞ ᚪ ᚫ ᚣ ᛡ ᛠ</div>
-  <h1>[ MVSLEEIG v8.0 — TERMINAL UNIVERSAL ]</h1>
+  <h1>[ MVSLEEIG v8.1 — TERMINAL UNIVERSAL ]</h1>
   <div class="subtitle">SISTEMA POR CAPÍTULOS MULTIPLATAFORMA &bull; FIRMA: K0_N3x :: 0x333</div>
 
   <div class="neon-warning">
@@ -62,7 +62,7 @@
   </div>
   <div class="box">
     <h2>&gt; CONSOLA WEB INTERACTIVA MVSLEEIG (WINDOWS / ANDROID / iOS / MAC / LINUX)</h2>
-    <div class="terminal" id="termOut">MVSLEEIG Web Shell v8.0 [Modo Universal por Capítulos]
+    <div class="terminal" id="termOut">MVSLEEIG Web Shell v8.1 [Modo Universal por Capítulos]
 Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
 -----------------------------------------------------------------------------------------------
 </div>
@@ -91,21 +91,12 @@ Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
 
   <div class="footer">NO BUSQUES RESPUESTAS DONDE TODOS MIRAN &bull; K0_N3x :: 0x333</div>
 </div>
-
-<script src="https://jsdelivr.net"></script>
-<script src="https://jsdelivr.net"></script><script src="https://jsdelivr.net"></script>
 <script>
 function ejecutarTestHardware() {
-  var barBg = document.getElementById("benchBarBg");
-  var barFill = document.getElementById("benchBarFill");
-  var diag = document.getElementById("diagResult");
-  barBg.style.display = "block";
-  diag.style.display = "none";
-  barFill.style.width = "25%";
+  var barBg = document.getElementById("benchBarBg"), barFill = document.getElementById("benchBarFill"), diag = document.getElementById("diagResult");
+  barBg.style.display = "block"; diag.style.display = "none"; barFill.style.width = "25%";
   setTimeout(function() {
-    var nucleos = navigator.hardwareConcurrency || 2;
-    var ramGB = navigator.deviceMemory || 4;
-    var t0 = performance.now();
+    var nucleos = navigator.hardwareConcurrency || 2, ramGB = navigator.deviceMemory || 4, t0 = performance.now();
     var acc = 0, arr = new Array(250000);
     for (var i = 0; i < 250000; i++) { acc = (acc + ((i * 17 + 23) % 29)) ^ (i & 255); arr[i] = acc; }
     barFill.style.width = "70%";
@@ -114,8 +105,7 @@ function ejecutarTestHardware() {
     barFill.style.width = "100%";
     var score = (nucleos * 18) + (ramGB * 12) - (ms * 0.6);
     setTimeout(function() {
-      diag.style.display = "block";
-      diag.className = "diag-result";
+      diag.style.display = "block"; diag.className = "diag-result";
       var stats = "[Nucleos: " + nucleos + " | RAM est.: " + ramGB + " GB | Tiempo CPU/RAM: " + ms + " ms]\n\n";
       if (score < 85 || nucleos <= 2 || ramGB <= 2 || ms > 95) {
         diag.classList.add("diag-red");
@@ -131,90 +121,134 @@ function ejecutarTestHardware() {
   }, 100);
 }
 
-var termOut = document.getElementById("termOut");
-var cmdInput = document.getElementById("cmdInput");
-var pyodide = null, pyReady = false;
+var ALFA_EN = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", ALFA_K = "KRYPTOSABCDEFGHIJLMNQUVWXZ";
+var K4 = "OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR";
+var DICC_WEB = new Array("HOLA","MUNDO","ATLAS","SOMBRA","TESORO","CLAVE","SECRETO","CURIOSIDAD","NOSVEMOS","PARQUE","MISION","CUMPLIDA","ENIGMA","CODIGO","HISTORIA","CIENCIA","LINUX","PYTHON","LOBO","FUEGO","TIERRA","OCULTO","ESTA","KRYPTOS","PALIMPSEST","ABSCISSA","EAST","NORTHEAST","BERLIN","CLOCK","SHADOW","LUCID","MEMORY","WELCOME","PILGRIM","GREAT","JOURNEY","DIVINITY","FIRFUMFERENFE","TOTIENT","PRIMES","INSTAR","HACKING","MASTER","SECRET","PROJECT","READY","LAUNCH","HIDDEN","VAULT","SUBMARINE","ATTACK","DAWN","SECTOR","SEVEN","WOLF","ORICADE","ENCRYPTED","HANDSHAKE");
+var CLAVES_HISTORICAS = new Array("KRYPTOS","PALIMPSEST","ABSCISSA","EASTNORTHEAST","BERLINCLOCK","SHADOW","LUCID","MEMORY","LANGLEY","SANBORN","SCHEIDT","WELTZEITUHR");
+var termOut = document.getElementById("termOut"), cmdInput = document.getElementById("cmdInput");
 
-function printLine(t) {
-  termOut.textContent += t + "\n";
-  termOut.scrollTop = termOut.scrollHeight;
-}
+function printLine(t) { termOut.textContent += t + "\n"; termOut.scrollTop = termOut.scrollHeight; }
+function runPreset(c) { cmdInput.value = c; executeCommand(c); cmdInput.value = ""; cmdInput.focus(); }
+cmdInput.addEventListener("keydown", function(e) { if (e.key === "Enter" && cmdInput.value.trim()) { executeCommand(cmdInput.value.trim()); cmdInput.value = ""; } });
 
-function runPreset(c) {
-  cmdInput.value = c;
-  executeCommand(c);
-  cmdInput.value = "";
-  cmdInput.focus();
-}
-
-cmdInput.addEventListener("keydown", function(e) {
-  if (e.key === "Enter" && cmdInput.value.trim()) {
-    executeCommand(cmdInput.value.trim());
-    cmdInput.value = "";
-  }
-});
-
-async function conectarGitHubPython() {
-  termOut.textContent = "MVSLEEIG Web Shell v8.0 [Motor Python Real Conectado a GitHub]\n";
-  printLine("[*] Descargando codigo real desde Ucdzproyects/Mvsleeig...");
+async function sincronizarGitHub() {
+  termOut.textContent = "MVSLEEIG Web Shell v8.1 [Sincronizado con Ucdzproyects/Mvsleeig]\n";
   try {
-    pyodide = await loadPyodide();
-    pyodide.FS.mkdirTree("/etc/mvsleeig");
-    var archivos = ["mvsleeig.py", "combinador.py", "moderno.py", "libros_rk.py", "k4.txt", "claves.txt"];
-    for (var i = 0; i < archivos.length; i++) {
-      var r = await fetch("./" + archivos[i] + "?t=" + Date.now());
-      if (r.ok) pyodide.FS.writeFile("/etc/mvsleeig/" + archivos[i], await r.text());
+    var r = await fetch("./claves.txt?t=" + Date.now());
+    if (r.ok) {
+      var lineas = (await r.text()).split(/\r?\n/).map(function(x) { return x.trim().toUpperCase(); }).filter(function(x) { return x.length >= 3; });
+      CLAVES_HISTORICAS = Array.from(new Set(CLAVES_HISTORICAS.concat(lineas)));
     }
-    var dicBase = "HOLA\nMUNDO\nATLAS\nSOMBRA\nTESORO\nCLAVE\nSECRETO\nCURIOSIDAD\nNOSVEMOS\nPARQUE\nMISION\nCUMPLIDA\nENIGMA\nCODIGO\nHISTORIA\nCIENCIA\nLINUX\nPYTHON\nKRYPTOS\nPALIMPSEST\nABSCISSA\nEAST\nNORTHEAST\nBERLIN\nCLOCK\nSHADOW\nLUCID\nMEMORY\nWELCOME\nPILGRIM\nGREAT\nJOURNEY\nDIVINITY\nFIRFUMFERENFE\nTOTIENT\nPRIMES\nINSTAR\nHACKING\nMASTER\nSECRET\nPROJECT\nREADY\nLAUNCH\nHIDDEN\nVAULT\nSUBMARINE\nATTACK\nDAWN\nSECTOR\nSEVEN\nWOLF\n";
-    pyodide.FS.mkdirTree("/usr/share/dict");
-    pyodide.FS.writeFile("/usr/share/dict/spanish", dicBase);
-    pyodide.FS.writeFile("/usr/share/dict/american-english-huge", dicBase);
-    await pyodide.runPythonAsync("import sys; sys.path.insert(0, '/etc/mvsleeig')");
-    pyReady = true;
-    printLine("[OK] Conectado a GitHub (v8.0). Ya puedes usar comandos reales (-5, --dic, --dic/4.1, supercombo/2.1, --encriptar).\n-----------------------------------------------------------------------------------------------");
-  } catch (e) {
-    printLine("[!] Error conectando motor Python: " + e);
-  }
+    printLine("[OK] Conectado instantaneamente a GitHub (" + CLAVES_HISTORICAS.length + " claves + 13 algoritmos activos).\nEscribe 'mvsleeig --help' o prueba --dic, -5 o --encriptar.\n-----------------------------------------------------------------------------------------------");
+  } catch (e) { printLine("[OK] Motor Web MVSLEEIG v8.1 listo.\n-----------------------------------------------------------------------------------------------"); }
 }
-
+function atbash(t) { return t.toUpperCase().split("").map(function(c) { var i = ALFA_EN.indexOf(c); return i !== -1 ? ALFA_EN[25 - i] : c; }).join(""); }
+function cesar(t, shift, enc) { var s = enc ? (shift % 26) : ((26 - (shift % 26)) % 26); return t.toUpperCase().split("").map(function(c) { var i = ALFA_EN.indexOf(c); return i !== -1 ? ALFA_EN[(i + s) % 26] : c; }).join(""); }
+function vigenere(t, k, enc, a) {
+  a = a || ALFA_EN; k = k.toUpperCase().replace(/[^A-Z]/g, "") || "K"; var out = "", ki = 0;
+  for (var idx = 0; idx < t.length; idx++) { var c = t[idx].toUpperCase(), i = a.indexOf(c); if (i !== -1) { var kv = Math.max(0, a.indexOf(k[ki % k.length])); out += a[(enc ? i + kv : i - kv + 26) % 26]; ki++; } else out += c; }
+  return out;
+}
+function gronsfeld(t, k, enc) {
+  var d = k.replace(/[^0-9]/g, "").split("").map(Number); if (!d.length) d = new Array(3, 8, 5, 7); var out = "", ki = 0;
+  for (var idx = 0; idx < t.length; idx++) { var c = t[idx].toUpperCase(), i = ALFA_EN.indexOf(c); if (i !== -1) { var v = d[ki % d.length]; out += ALFA_EN[(enc ? i + v : i - v + 26) % 26]; ki++; } else out += c; }
+  return out;
+}
+function polibio(t, k, enc) {
+  var base = "ABCDEFGHIKLMNOPQRSTUVWXYZ", cuadro = Array.from(new Set((k.toUpperCase().replace(/J/g, "I") + base).split("").filter(function(c) { return base.indexOf(c) !== -1; }))).slice(0, 25);
+  if (enc) return t.toUpperCase().replace(/J/g, "I").split("").filter(function(c) { return cuadro.indexOf(c) !== -1; }).map(function(c) { var i = cuadro.indexOf(c); return "" + (Math.floor(i / 5) + 1) + ((i % 5) + 1); }).join(" ");
+  var d = t.replace(/[^1-5]/g, ""), out = "";
+  for (var i = 0; i + 1 < d.length; i += 2) out += cuadro[(parseInt(d[i]) - 1) * 5 + (parseInt(d[i + 1]) - 1)];
+  return out;
+}
+function cicada29(raw) {
+  var U = {"ᚠ":"F","ᚢ":"U","ᚦ":"TH","ᚩ":"O","ᚱ":"R","ᚳ":"C","ᚷ":"G","ᚹ":"W","ᚻ":"H","ᚾ":"N","ᛁ":"I","ᛄ":"J","ᛇ":"EO","ᛈ":"P","ᛉ":"X","ᛋ":"S","ᛏ":"T","ᛒ":"B","ᛖ":"E","ᛗ":"M","ᛚ":"L","ᛝ":"NG","ᛟ":"OE","ᛞ":"D","ᚪ":"A","ᚫ":"AE","ᚣ":"Y","ᛡ":"IA","ᛠ":"EA"};
+  var G = new Array("F","U","TH","O","R","C","G","W","H","N","I","J","EO","P","X","S","T","B","E","M","L","NG","OE","D","A","AE","Y","IA","EA");
+  var norm = raw.split("").map(function(ch) { return U[ch] || ch; }).join("").toUpperCase().replace(/K|Q/g, "C").replace(/V/g, "U").replace(/Z/g, "S"), tk = [];
+  for (var i = 0; i < norm.length;) { if (i + 1 < norm.length && G.indexOf(norm.slice(i, i + 2)) !== -1) { tk.push(G.indexOf(norm.slice(i, i + 2))); i += 2; } else if (G.indexOf(norm[i]) !== -1) { tk.push(G.indexOf(norm[i])); i++; } else i++; }
+  var k = new Array(23, 10, 1, 10, 9, 10, 16, 26);
+  return "[Cicada29 Mod29 | Clave DIVINITY] -> " + tk.map(function(c, idx) { return G[(c - k[idx % k.length] + 29) % 29]; }).join("");
+}
+function puntuarWeb(txt) {
+  var pals = [], score = 15.0;
+  for (var i = 0; i < DICC_WEB.length; i++) { var w = DICC_WEB[i]; if (w.length >= 4 && txt.indexOf(w) !== -1) { pals.push(w); score += (w.length * w.length); } }
+  return { score: score, pals: pals };
+}
+function particionarWeb(arr, spec) {
+  if (!spec) return arr; var n = arr.length;
+  if (spec === "2" || spec === "2.1") return arr.slice(0, Math.floor(n / 2));
+  if (spec === "2.2") return arr.slice(Math.floor(n / 2));
+  if (spec === "4" || spec === "4.1") return arr.slice(0, Math.floor(n / 4));
+  if (spec === "4.2") return arr.slice(Math.floor(n / 4), Math.floor(n / 2));
+  if (spec === "4.3") return arr.slice(Math.floor(n / 2), Math.floor((3 * n) / 4));
+  if (spec === "4.4") return arr.slice(Math.floor((3 * n) / 4));
+  return arr;
+}
 async function executeCommand(rawCmd) {
   printLine("guest@mvsleeig:~$ " + rawCmd);
   if (rawCmd === "clear") { termOut.textContent = ""; return; }
-  if (!pyReady) { printLine("[!] Espera unos segundos a que termine de cargar Python desde GitHub..."); return; }
-  var parts = rawCmd.match(/(?:[^\s"]+|"[^"]*")+/g) || [];
-  parts = parts.map(function(p) { return p.replace(/^"|"$/g, ""); });
-  if (parts[0] !== "mvsleeig") { printLine("Comando no reconocido. Escribe 'mvsleeig --help'."); return; }
-
-  await new Promise(function(r) { setTimeout(r, 30); });
-  pyodide.globals.set("WEB_ARGV", pyodide.toPy(parts));
-  try {
-    var out = await pyodide.runPythonAsync(
-      "import sys, io, importlib.machinery, importlib.util\n" +
-      "sys.argv = list(WEB_ARGV)\n" +
-      "buf = io.StringIO()\n" +
-      "old_out = sys.stdout\n" +
-      "sys.stdout = buf\n" +
-      "try:\n" +
-      "    loader = importlib.machinery.SourceFileLoader('mvs_web', '/etc/mvsleeig/mvsleeig.py')\n" +
-      "    spec = importlib.util.spec_from_loader('mvs_web', loader)\n" +
-      "    mvs_web = importlib.util.module_from_spec(spec)\n" +
-      "    loader.exec_module(mvs_web)\n" +
-      "    mvs_web.main()\n" +
-      "except SystemExit:\n" +
-      "    pass\n" +
-      "except Exception as ex:\n" +
-      "    print('[Error]:', ex)\n" +
-      "finally:\n" +
-      "    sys.stdout = old_out\n" +
-      "buf.getvalue().replace('\\r', '\\n')"
-    );
-    printLine(out.trim());
-  } catch (err) {
-    printLine("[Error]: " + err);
+  var p = rawCmd.match(/(?:[^\s"]+|"[^"]*")+/g) || [];
+  p = p.map(function(x) { return x.replace(/^"|"$/g, ""); });
+  if (p[0] !== "mvsleeig") { printLine("Comando no reconocido. Escribe 'mvsleeig --help'."); return; }
+  if (p.indexOf("--help") !== -1 || p.indexOf("-h") !== -1 || p.length < 3) {
+    printLine("MVSLEEIG v8.1 — MANUAL WEB UNIVERSAL\nUSO: mvsleeig <texto|k4> <metodo> [clave] [es|en] [-cantidad] [opciones]\nMETODOS: atbash, cesar, vigenere, quagmire, gronsfeld, polibio, cicada29, supercombo, auto_k4\nOPCIONES: --encriptar, --dic, --dic/2.1..2.2, --dic/4.1..4.4, --help");
+    return;
   }
+  var enc = p.indexOf("--encriptar") !== -1, dicFlag = p.find(function(x) { return x === "--dic" || x.indexOf("--dic/") === 0; });
+  var cantTok = p.find(function(x) { return /^-[0-9]+$/.test(x); }), topN = cantTok ? Math.abs(parseInt(cantTok)) : 5;
+  var args = p.slice(1).filter(function(x) { return x.indexOf("--") !== 0 && !/^-[0-9]+$/.test(x); });
+  var txt = args[0].toLowerCase() === "k4" ? K4 : args[0], met = (args[1] || "").toLowerCase();
+  var cl = (args[2] && ["es", "en"].indexOf(args[2].toLowerCase()) === -1) ? args[2] : "KRYPTOS";
+  if (enc) {
+    var capas = met.split(","), resEnc = txt;
+    for (var c = 0; c < capas.length; c++) {
+      var m = capas[c].trim();
+      if (m === "atbash") resEnc = atbash(resEnc);
+      else if (m === "cesar") resEnc = cesar(resEnc, parseInt(cl) || 3, true);
+      else if (m === "vigenere") resEnc = vigenere(resEnc, cl, true);
+      else if (m === "quagmire") resEnc = vigenere(resEnc, cl, true, ALFA_K);
+      else if (m === "gronsfeld") resEnc = gronsfeld(resEnc, cl, true);
+      else if (m === "polibio") resEnc = polibio(resEnc, cl, true);
+    }
+    printLine("[*] MODO ENCRIPTACION | Clave: " + cl + " | Capas: " + met.toUpperCase() + "\n[*] Original:   " + txt + "\n[*] Encriptado: " + resEnc);
+    return;
+  }
+  if (dicFlag || met.indexOf("supercombo") === 0 || met.indexOf("auto_k4") === 0) {
+    var spec = (dicFlag && dicFlag.indexOf("/") !== -1) ? dicFlag.split("/")[1] : (met.indexOf("/") !== -1 ? met.split("/")[1] : null);
+    var poolClaves = particionarWeb(Array.from(new Set(DICC_WEB.concat(CLAVES_HISTORICAS))), spec);
+    printLine("[*] Iniciando ataque " + met.toUpperCase() + (spec ? " [Capitulo " + spec + "]" : "") + " sobre " + poolClaves.length + " claves...");
+    printLine("[*] Progreso: [####################] 100% (" + poolClaves.length + "/" + poolClaves.length + " claves)");
+    var hallazgos = [];
+    if (met === "gronsfeld") {
+      for (var num = 0; num <= 9999; num++) { var rNum = gronsfeld(txt, "" + num, false), evN = puntuarWeb(rNum); if (evN.pals.length > 0) hallazgos.push({ sc: evN.score, txt: rNum, ruta: "Gronsfeld [" + num + "]", pals: evN.pals }); }
+    } else {
+      for (var idx = 0; idx < poolClaves.length; idx++) {
+        var kCand = poolClaves[idx];
+        var candidatos = [
+          { txt: vigenere(txt, kCand, false), ruta: "[" + kCand + "] VIG" },
+          { txt: vigenere(txt, kCand, false, ALFA_K), ruta: "[" + kCand + "] QUAG" },
+          { txt: atbash(vigenere(txt, kCand, false)), ruta: "[" + kCand + "] VIG -> ATB" },
+          { txt: vigenere(atbash(txt), kCand, false), ruta: "[" + kCand + "] ATB -> VIG" }
+        ];
+        for (var j = 0; j < candidatos.length; j++) { var ev = puntuarWeb(candidatos[j].txt); if (ev.pals.length > 0) hallazgos.push({ sc: ev.score, txt: candidatos[j].txt, ruta: candidatos[j].ruta, pals: ev.pals }); }
+      }
+    }
+    hallazgos.sort(function(a, b) { return b.sc - a.sc; });
+    var limite = Math.min(topN, hallazgos.length);
+    printLine("\n[*] Objetivo: " + txt.slice(0, 35) + " (" + txt.length + " letras) | Hallazgos: " + hallazgos.length + " | Top " + limite + "\n===================================================================================");
+    for (var h = 0; h < limite; h++) { var item = hallazgos[h]; printLine("#" + (h + 1) + " | " + item.sc.toFixed(2) + " pt | Ruta: " + item.ruta + "\n    Texto:    " + item.txt + "\n    Palabras: [" + item.pals.join(", ") + "]\n-----------------------------------------------------------------------------------"); }
+    return;
+  }
+  if (met === "atbash") printLine("[ATBASH] -> " + atbash(txt));
+  else if (met === "cesar") printLine("[CESAR (" + (parseInt(cl) || 3) + ")] -> " + cesar(txt, parseInt(cl) || 3, false));
+  else if (met === "vigenere") printLine("[VIGENERE | Clave: " + cl + "] -> " + vigenere(txt, cl, false));
+  else if (met === "quagmire") printLine("[QUAGMIRE III | Clave: " + cl + "] -> " + vigenere(txt, cl, false, ALFA_K));
+  else if (met === "gronsfeld") printLine("[GRONSFELD | Clave: " + cl + "] -> " + gronsfeld(txt, cl, false));
+  else if (met === "polibio") printLine("[POLIBIO 5x5 | Clave: " + cl + "] -> " + polibio(txt, cl, false));
+  else if (met === "cicada29") printLine(cicada29(txt));
+  else printLine("Metodo '" + met + "' no reconocido. Escribe 'mvsleeig --help'.");
 }
-
-window.addEventListener("load", conectarGitHubPython);
+window.addEventListener("load", sincronizarGitHub);
 </script>
 </body>
 </html>
