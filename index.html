@@ -140,8 +140,8 @@ async function sincronizarGitHub() {
       var cl = (await resps[0].text()).split(/\r?\n/).map(function(x) { return x.trim().toUpperCase(); }).filter(function(x) { return x.length >= 3; });
       CLAVES_HISTORICAS = Array.from(new Set(CLAVES_HISTORICAS.concat(cl)));
     }
-    if (resps[1].ok) DICC_ES = (await resps[1].text()).split(/\r?\n/).filter(Boolean);
-    if (resps[2].ok) DICC_EN = Array.from(new Set(CLAVES_HISTORICAS.concat((await resps[2].text()).split(/\r?\n/).filter(Boolean))));
+    if (resps[1].ok) { DICC_ES = (await resps[1].text()).split(/\r?\n/).filter(Boolean); SET_ES_ALL = new Set(DICC_ES); }
+    if (resps[2].ok) { DICC_EN = Array.from(new Set(CLAVES_HISTORICAS.concat((await resps[2].text()).split(/\r?\n/).filter(Boolean)))); SET_EN_ALL = new Set(DICC_EN); }
     printLine("[OK] Conectado a GitHub (v8.4) -> ES: " + DICC_ES.length + " claves | EN: " + DICC_EN.length + " claves.\nEscribe 'mvsleeig --help' o usa --dic, --dic/2.1, --dic/4.1 con -5.\n-----------------------------------------------------------------------------------------------");
   } catch (e) { printLine("[OK] Motor Web MVSLEEIG v8.4 listo.\n-----------------------------------------------------------------------------------------------"); }
 }
@@ -221,9 +221,22 @@ function generarRutasWeb(t, k, soloUnaCapa, metBase) {
   }
   return res;
 }
-function puntuarWeb(txt) {
-  var pals = [], score = 15.0;
-  for (var i = 0; i < DICC_WEB.length; i++) { var w = DICC_WEB[i]; if (w.length >= 4 && txt.indexOf(w) !== -1) { pals.push(w); score += (w.length * w.length); } }
+var SET_ES_ALL = new Set(DICC_WEB), SET_EN_ALL = new Set(DICC_WEB);
+function puntuarWeb(txt, esEn) {
+  var setUso = esEn ? SET_EN_ALL : SET_ES_ALL;
+  var pals = [], score = 15.0, n = txt.length, pos = 0;
+  while (pos <= n - 5) {
+    var hallada = "";
+    for (var l = Math.min(10, n - pos); l >= 5; l--) {
+      var sub = txt.slice(pos, pos + l);
+      if (setUso.has(sub)) { hallada = sub; break; }
+    }
+    if (hallada) {
+      pals.push(hallada);
+      score += (hallada.length * hallada.length);
+      pos += hallada.length;
+    } else pos++;
+  }
   return { score: score, pals: pals };
 }
 function particionarWeb(arr, spec) {
@@ -280,7 +293,7 @@ async function executeCommand(rawCmd) {
     if (met === "gronsfeld") {
       while (idx < 10000) {
         var finG = Math.min(idx + 2000, 10000);
-        for (; idx < finG; idx++) { var rNum = gronsfeld(txt, "" + idx, false), evN = puntuarWeb(rNum); if (evN.pals.length > 0) hallazgos.push({ sc: evN.score, txt: rNum, ruta: "Gronsfeld [" + idx + "]", pals: evN.pals }); }
+        for (; idx < finG; idx++) { var rNum = gronsfeld(txt, "" + idx, false), evN = puntuarWeb(rNum, esIngles); if (evN.pals.length > 0) hallazgos.push({ sc: evN.score, txt: rNum, ruta: "Gronsfeld [" + idx + "]", pals: evN.pals }); }
         var velG = Math.round(idx / Math.max(0.01, (performance.now() - tStart) / 1000)), pctG = Math.round((idx / 10000) * 100), llG = Math.round((pctG / 100) * 20);
         termOut.textContent = termOut.textContent.slice(0, lineProgIdx) + "[*] Progreso: [" + "#".repeat(llG) + ".".repeat(20 - llG) + "] " + pctG + "% (" + idx + "/10000 claves | " + velG + " claves/s)\n";
         await new Promise(function(r) { setTimeout(r, 10); });
@@ -290,7 +303,7 @@ async function executeCommand(rawCmd) {
         var finC = Math.min(idx + chunk, totalCl);
         for (; idx < finC; idx++) {
           var cands = generarRutasWeb(txt, poolClaves[idx], soloUnaCapa, met);
-          for (var j = 0; j < cands.length; j++) { var ev = puntuarWeb(cands[j].txt); if (ev.pals.length > 0) hallazgos.push({ sc: ev.score, txt: cands[j].txt, ruta: cands[j].ruta, pals: ev.pals }); }
+          for (var j = 0; j < cands.length; j++) { var ev = puntuarWeb(cands[j].txt, esIngles); if (ev.pals.length > 0) hallazgos.push({ sc: ev.score, txt: cands[j].txt, ruta: cands[j].ruta, pals: ev.pals }); }
         }
         var vel = Math.round(idx / Math.max(0.01, (performance.now() - tStart) / 1000)), pct = Math.round((idx / totalCl) * 100), ll = Math.round((pct / 100) * 20);
         termOut.textContent = termOut.textContent.slice(0, lineProgIdx) + "[*] Progreso: [" + "#".repeat(ll) + ".".repeat(20 - ll) + "] " + pct + "% (" + idx + "/" + totalCl + " claves | " + vel + " claves/s)\n";
