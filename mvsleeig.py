@@ -6,7 +6,7 @@ import math
 sys.path.append("/etc/mvsleeig")
 from respaldo import generar_respaldo_completo
 from moderno import ejecutar_ataque_moderno
-from combinador import ejecutar_325_rutas, ejecutar_ataque_masivo, ejecutar_ataque_diccionario, ejecutar_k4_crib, ejecutar_cicada29, ejecutar_cicada29_dic, ejecutar_running_key, ejecutar_coordenadas_k2, cargar_diccionario, detectar_palabras
+from combinador import particionar_lista, ejecutar_325_rutas, ejecutar_ataque_masivo, ejecutar_ataque_diccionario, ejecutar_k4_crib, ejecutar_cicada29, ejecutar_cicada29_dic, ejecutar_running_key, ejecutar_coordenadas_k2, cargar_diccionario, detectar_palabras
 
 ALFA_EN = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 ALFA_ES = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"
@@ -367,14 +367,14 @@ USO GENERAL:
 """
     print(texto_ayuda)
 
-def ejecutar_auto_k4(texto, alfabeto, herramientas, puntuar_fn, idioma):
+def ejecutar_auto_k4(texto, alfabeto, herramientas, puntuar_fn, idioma, part_spec=None):
     import time
     import multiprocessing as mp
-    from combinador import cargar_diccionario, detectar_palabras, mostrar_barra, _init_worker, _procesar_lote_claves
+    from combinador import particionar_lista, cargar_diccionario, detectar_palabras, mostrar_barra, _init_worker, _procesar_lote_claves
 
     herr_k4 = {k: herramientas[k] for k in ["BIFID", "PORTA", "ENIGMA", "QUAG", "VIG", "TRAN"] if k in herramientas}
     dicc_completo = cargar_diccionario(min_len=3, idioma=idioma)
-    claves_candidatas = [p for p in dicc_completo if 4 <= len(p) <= 9 and all(c in alfabeto for c in p)]
+    claves_candidatas = particionar_lista([p for p in dicc_completo if 4 <= len(p) <= 9 and all(c in alfabeto for c in p)], part_spec)
     dicc_deteccion = cargar_diccionario(min_len=4, idioma=idioma)
     
     nucleos = mp.cpu_count()
@@ -405,7 +405,7 @@ def ejecutar_auto_k4(texto, alfabeto, herramientas, puntuar_fn, idioma):
         cl = etiq.split("]")[0].replace("[", "").strip()
         if cl not in top_claves:
             top_claves.append(cl)
-        if len(top_claves) == 3:
+        if len(top_claves) == (1 if part_spec else 3):
             break
 
     print(f"[*] FASE 2 (--mutar K4): Refinando genéticamente las 3 claves ganadoras -> {top_claves}...")
@@ -504,13 +504,13 @@ def main():
     if usar_moderno or metodo == 'moderno':
         resultados = ejecutar_ataque_moderno(objetivo_nombre, clave_raw, puntuar_logica, idioma)
     elif metodo == 'cicada29' and usar_dic:
-        resultados = ejecutar_cicada29_dic(texto_crudo, puntuar_logica)
+        resultados = ejecutar_cicada29_dic(texto_crudo, puntuar_logica, part_spec=dic_part)
     elif metodo == 'cicada29':
         resultados = ejecutar_cicada29(texto_crudo, puntuar_logica)
-    elif metodo == 'auto_k4':
-        resultados = ejecutar_auto_k4(texto, alfabeto, herramientas, puntuar_logica, idioma)
+    elif metodo.startswith('auto_k4'):
+        resultados = ejecutar_auto_k4(texto, alfabeto, herramientas, puntuar_logica, idioma, part_spec=(metodo.split('/', 1)[1] if '/' in metodo else None))
     elif usar_mutar:
-        resultados = ejecutar_mutacion_genetica(texto, clave, alfabeto, herramientas, puntuar_logica, idioma)
+        resultados = ejecutar_mutacion_genetica(texto, clave, alfabeto, herramientas, puntuar_logica, idioma, part_spec=mutar_part)
     elif usar_dic:
         if metodo in ("gronsfeld", "grons"):
             import time
@@ -529,16 +529,16 @@ def main():
             print(f"[*] Barrido completado en {round(time.time() - t0, 2)}s.\n")
         else:
             metodo_dic = mapa_alias.get(metodo, metodo)
-            resultados = ejecutar_ataque_diccionario(texto, metodo_dic, alfabeto, herramientas, puntuar_logica, idioma)
+            resultados = ejecutar_ataque_diccionario(texto, metodo_dic, alfabeto, herramientas, puntuar_logica, idioma, part_spec=dic_part)
     elif metodo == "coordenadas":
         resultados = ejecutar_coordenadas_k2(texto, puntuar_logica)
     elif metodo == "running_key":
         resultados = ejecutar_running_key(texto, puntuar_logica)
     elif metodo == "k4_crib":
         resultados = ejecutar_k4_crib(texto, puntuar_logica, hill, playfair)
-    elif metodo == "ataque_masivo":
-        resultados = ejecutar_ataque_masivo(texto, alfabeto, herramientas, puntuar_logica, idioma)
-    elif metodo in ("supercombo", "supercombo3"):
+    elif metodo.startswith("ataque_masivo"):
+        resultados = ejecutar_ataque_masivo(texto, alfabeto, herramientas, puntuar_logica, idioma, part_spec=(metodo.split("/", 1)[1] if "/" in metodo else None))
+    elif metodo.startswith("supercombo"):
         resultados = ejecutar_325_rutas(texto, clave, alfabeto, herramientas, puntuar_logica, idioma)
     else:
         diccionario = cargar_diccionario(idioma=idioma)

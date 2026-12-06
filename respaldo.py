@@ -105,6 +105,47 @@ mvsleeig --help
 
     c.save()
 
+    ruta_pdf_ligero = os.path.join(carpeta_destino, "Comandos_Ligeros_MVSLEEIG.pdf")
+    c2 = canvas.Canvas(ruta_pdf_ligero, pagesize=A4)
+    y2 = alto - 50
+    def esc2(txt, fn="Helvetica", sz=10, sl=15):
+        nonlocal y2
+        if y2 < 50:
+            c2.showPage()
+            y2 = alto - 50
+        c2.setFont(fn, sz)
+        c2.drawString(40, y2, txt)
+        y2 -= sl
+
+    esc2("MVSLEEIG v7.0 - GUIA DE COMANDOS POR PARTES (EQUIPOS LENTOS)", "Helvetica-Bold", 14, 22)
+    esc2("Divide los ataques pesados en capitulos sin perder ni una clave:", "Helvetica-Oblique", 10, 20)
+    esc2("1. DIAGNOSTICO ROJO (Equipo lento / poca RAM - Usar Cuartos):", "Helvetica-Bold", 11, 16)
+    for l in [
+        "  * Diccionario 4 partes: --dic/4.1 | --dic/4.2 | --dic/4.3 | --dic/4.4",
+        "  * Doble capa 4 partes:  supercombo/4.1 | supercombo/4.2 | supercombo/4.3 | supercombo/4.4",
+        "  * Triple capa 4 partes: supercombo3/4.1 | supercombo3/4.2 | supercombo3/4.3 | supercombo3/4.4",
+        "  * Kryptos K4 4 partes:  auto_k4/4.1 | auto_k4/4.2 | auto_k4/4.3 | auto_k4/4.4",
+        "  * Ataque masivo 4:      ataque_masivo/4.1 ... ataque_masivo/4.4",
+        "  * Mutacion 4 partes:    --mutar/4.1 ... --mutar/4.4"
+    ]:
+        esc2(l, "Courier", 8.5, 13)
+    y2 -= 10
+    esc2("2. DIAGNOSTICO AMARILLO (Velocidad media - Usar Mitades):", "Helvetica-Bold", 11, 16)
+    for l in [
+        "  * Diccionario 2 mitades: --dic/2.1  y  --dic/2.2",
+        "  * Doble capa 2 mitades:  supercombo/2.1  y  supercombo/2.2",
+        "  * Triple capa 2 mitades: supercombo3/2.1  y  supercombo3/2.2",
+        "  * Kryptos K4 2 mitades:  auto_k4/2.1  y  auto_k4/2.2",
+        "  * Ataque masivo 2:       ataque_masivo/2.1  y  ataque_masivo/2.2",
+        "  * Mutacion 2 mitades:    --mutar/2.1  y  --mutar/2.2"
+    ]:
+        esc2(l, "Courier", 8.5, 13)
+    y2 -= 10
+    esc2("3. DIAGNOSTICO VERDE (Equipo potente con margen seguro):", "Helvetica-Bold", 11, 16)
+    esc2("  * Usa los comandos completos: --dic, supercombo, supercombo3, auto_k4, --mutar.", "Courier", 8.5, 13)
+    c2.save()
+
+
     # 4. Empaquetar todo en un ZIP listo para compartir
     ruta_zip = os.path.join(usuario_home, "MVSLEEIG_Proyecto_Completo")
     shutil.make_archive(ruta_zip, "zip", carpeta_destino)

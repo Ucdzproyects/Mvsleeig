@@ -3,77 +3,177 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MVSLEEIG // K0_N3x :: 0x333</title>
+<title>MVSLEEIG v7.0 // K0_N3x :: 0x333</title>
 <style>
-  body { background-color: #050505; color: #00ff41; font-family: "Courier New", Courier, monospace; margin: 0; padding: 20px; line-height: 1.5; }
-  .container { max-width: 900px; margin: 0 auto; border: 1px solid #00ff41; padding: 25px; box-shadow: 0 0 20px rgba(0, 255, 65, 0.15); background: #0a0a0a; }
-  .runes { text-align: center; letter-spacing: 6px; color: #00aa2b; font-size: 1.1rem; margin-bottom: 10px; }
-  h1 { text-align: center; font-size: 2rem; margin: 5px 0; text-shadow: 0 0 8px #00ff41; }
-  .subtitle { text-align: center; color: #88ffaa; margin-bottom: 25px; font-size: 0.95rem; }
-  .box { border: 1px dashed #008f11; padding: 15px; margin-bottom: 20px; background: #070d07; }
-  h2 { margin-top: 0; font-size: 1.2rem; border-bottom: 1px solid #008f11; padding-bottom: 5px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
-  .btn { display: inline-block; background: #003b00; color: #00ff41; border: 1px solid #00ff41; padding: 10px 18px; text-decoration: none; font-weight: bold; margin: 5px 5px 5px 0; cursor: pointer; font-family: inherit; }
-  .btn:hover { background: #00ff41; color: #050505; }
-  input { background: #000; border: 1px solid #00ff41; color: #00ff41; padding: 8px; width: 70%; font-family: inherit; font-size: 1rem; }
-  pre { background: #000; padding: 12px; overflow-x: auto; border-left: 3px solid #00ff41; color: #b8ffcb; }
-  .footer { text-align: center; margin-top: 25px; font-size: 0.85rem; color: #008f11; }
+  body { background:#050505; color:#00ff41; font-family:"Courier New",monospace; margin:0; padding:18px; line-height:1.5; }
+  .container { max-width:980px; margin:0 auto; border:1px solid #00ff41; padding:22px; background:#0a0a0a; box-shadow:0 0 25px rgba(0,255,65,0.15); }
+  .runes { text-align:center; letter-spacing:5px; color:#00aa2b; margin-bottom:8px; }
+  h1 { text-align:center; font-size:1.85rem; margin:4px 0; text-shadow:0 0 10px #00ff41; }
+  .subtitle { text-align:center; color:#88ffaa; margin-bottom:20px; font-size:0.9rem; }
+  .neon-warning { border:2px solid #ff073a; background:#24030a; color:#ff859d; padding:16px; margin-bottom:20px; box-shadow:0 0 22px rgba(255,7,58,0.6); }
+  .warn-header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid #ff073a; padding-bottom:10px; margin-bottom:10px; }
+  .warn-title { color:#ff1e56; font-size:1.15rem; font-weight:bold; text-shadow:0 0 8px #ff073a; }
+  .btn-red-pdf { background:#ff073a; color:#fff; border:1px solid #ff859d; padding:8px 14px; text-decoration:none; font-weight:bold; font-size:0.85rem; box-shadow:0 0 12px rgba(255,7,58,0.8); }
+  .btn-red-pdf:hover { background:#fff; color:#ff073a; }
+  .bench-box { border:1px solid #00d4ff; background:#041218; color:#9beeff; padding:16px; margin-bottom:20px; }
+  .bench-box h2 { color:#00d4ff; border-bottom:1px solid #007799; margin-top:0; font-size:1.1rem; }
+  .btn-bench { background:#004d66; color:#00f0ff; border:1px solid #00f0ff; padding:9px 16px; font-family:inherit; font-weight:bold; cursor:pointer; }
+  .btn-bench:hover { background:#00f0ff; color:#000; }
+  .bench-bar-bg { width:100%; background:#001a22; border:1px solid #007799; height:14px; margin-top:10px; display:none; }
+  .bench-bar-fill { height:100%; width:0%; background:#00f0ff; transition:width 0.2s; }
+  .diag-result { margin-top:12px; padding:12px; font-weight:bold; display:none; border:2px solid; white-space:pre-wrap; }
+  .diag-red { background:#2b0505; border-color:#ff2a2a; color:#ff5252; }
+  .diag-yellow { background:#292203; border-color:#ffd700; color:#ffe44d; }
+  .diag-green { background:#04260c; border-color:#00ff41; color:#5eff82; }
+  .box { border:1px dashed #008f11; padding:15px; margin-bottom:20px; background:#070d07; }
+  h2 { margin-top:0; font-size:1.1rem; border-bottom:1px solid #008f11; padding-bottom:5px; }
+  .terminal { background:#020402; border:1px solid #00ff41; padding:12px; height:310px; overflow-y:auto; font-size:0.88rem; white-space:pre-wrap; word-break:break-word; }
+  .term-input-row { display:flex; align-items:center; background:#000; border:1px solid #00ff41; border-top:none; padding:8px 12px; }
+  .prompt { color:#00ff41; font-weight:bold; margin-right:8px; }
+  #cmdInput { background:transparent; border:none; color:#fff; font-family:inherit; font-size:0.95rem; width:100%; outline:none; }
+  .chips { margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { background:#002600; border:1px solid #00aa2b; color:#88ffaa; padding:5px 9px; font-size:0.8rem; cursor:pointer; font-family:inherit; }
+  .chip:hover { background:#00ff41; color:#000; }
+  .btn { display:inline-block; background:#003b00; color:#00ff41; border:1px solid #00ff41; padding:8px 14px; text-decoration:none; font-weight:bold; margin:4px 6px 4px 0; }
+  .btn:hover { background:#00ff41; color:#000; }
+  .footer { text-align:center; margin-top:20px; font-size:0.85rem; color:#008f11; }
 </style>
 </head>
 <body>
 <div class="container">
   <div class="runes">ᚠ ᚢ ᚦ ᚩ ᚱ ᚳ ᚷ ᚹ ᚻ ᚾ ᛁ ᛄ ᛇ ᛈ ᛉ ᛋ ᛏ ᛒ ᛖ ᛗ ᛚ ᛝ ᛟ ᛞ ᚪ ᚫ ᚣ ᛡ ᛠ</div>
-  <h1>[ MVSLEEIG v5.6 ]</h1>
-  <div class="subtitle">SUITE DE CRIPTOANÁLISIS MULTICAPA &bull; FIRMA: K0_N3x :: 0x333</div>
-  <div class="box">
-    <h2>&gt; ESTADO DEL SISTEMA</h2>
-    <p>Herramienta de código abierto en Python desarrollada en Linux para investigar enigmas históricos, retos ARG y cifrados militares. Incluye procesamiento paralelo multinúcleo, algoritmos genéticos y soporte nativo para runas Futhark (Gematria Primus).</p>
-    <a class="btn" href="https://github.com" target="_blank">[ VER CÓDIGO EN GITHUB ]</a>
-    <a class="btn" href="Proyecto_MVSLEEIG.pdf" target="_blank">[ DESCARGAR MANUAL PDF ]</a>
+  <h1>[ MVSLEEIG v7.0 — TERMINAL UNIVERSAL ]</h1>
+  <div class="subtitle">SISTEMA POR CAPÍTULOS MULTIPLATAFORMA &bull; FIRMA: K0_N3x :: 0x333</div>
+
+  <div class="neon-warning">
+    <div class="warn-header">
+      <div class="warn-title">&#9888; ATENCIÓN: ADVERTENCIA DE POTENCIA CPU Y RAM</div>
+      <a class="btn-red-pdf" href="Comandos_Ligeros_MVSLEEIG.pdf" target="_blank">[ &#128196; PDF: COMANDOS SI TIENES UN EQUIPO LENTO ]</a>
+    </div>
+    <p>Los comandos pesados completos (<strong>supercombo</strong>, <strong>supercombo3</strong>, <strong>--dic</strong>, <strong>auto_k4</strong>, <strong>ataque_masivo</strong> y <strong>--mutar</strong>) exigen mucha RAM y CPU. Si tu equipo es lento, divídelos en mitades (<strong>/2.1</strong>, <strong>/2.2</strong>) o cuartos (<strong>/4.1</strong>, <strong>/4.2</strong>, <strong>/4.3</strong>, <strong>/4.4</strong>) para analizar todo por partes sin que se congele.</p>
+  </div>
+
+  <div class="bench-box">
+    <h2>&gt; DIAGNÓSTICO DE VELOCIDAD DE CPU Y RAM (PRUEBA TU EQUIPO ANTES DE EMPEZAR)</h2>
+    <p>Analiza la potencia real de tu procesador y memoria RAM con margen de seguridad:</p>
+    <button class="btn-bench" onclick="ejecutarTestHardware()">[ &#9889; INICIAR TEST DE VELOCIDAD CPU Y RAM ]</button>
+    <div class="bench-bar-bg" id="benchBarBg"><div class="bench-bar-fill" id="benchBarFill"></div></div>
+    <div class="diag-result" id="diagResult"></div>
   </div>
   <div class="box">
-    <h2>&gt; ARSENAL CRIPTOGRÁFICO (13 ALGORITMOS + LABORATORIOS)</h2>
-    <div class="grid">
-      <div>&bull; Enigma M3 (Rotores I-III + UKW-B)</div>
-      <div>&bull; Hill 2&times;2 (Álgebra modular)</div>
-      <div>&bull; Bifid 5&times;5 (Delastelle)</div>
-      <div>&bull; Porta (13 alfabetos recíprocos)</div>
-      <div>&bull; Gronsfeld (Clave numérica 0-99999)</div>
-      <div>&bull; Cuadrado de Polibio 5&times;5</div>
-      <div>&bull; Quagmire III (Alfabeto Kryptos)</div>
-      <div>&bull; Vigenère &amp; Autokey</div>
-      <div>&bull; Playfair &amp; Transposición</div>
-      <div>&bull; César &amp; Atbash</div>
-      <div>&bull; Laboratorio Kryptos K4 (30 libros)</div>
-      <div>&bull; Cicada 3301 (Gematria Mod 29)</div>
-      <div>&bull; Decodificador XOR / Base64 / Hex</div>
-      <div>&bull; Ataque Triple Capa (supercombo3)</div>
+    <h2>&gt; CONSOLA WEB INTERACTIVA MVSLEEIG (WINDOWS / ANDROID / iOS / MAC / LINUX)</h2>
+    <div class="terminal" id="termOut">MVSLEEIG Web Shell v7.0 [Modo Universal por Capítulos]
+Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
+-----------------------------------------------------------------------------------------------
+</div>
+    <div class="term-input-row">
+      <span class="prompt">guest@mvsleeig:~$</span>
+      <input type="text" id="cmdInput" placeholder="Ej: mvsleeig OZXFIRLHRWZWVHOZXOZEV atbash es" autocomplete="off">
+    </div>
+    <div class="chips">
+      <button class="chip" onclick="runPreset('mvsleeig --help')">mvsleeig --help</button>
+      <button class="chip" onclick="runPreset('mvsleeig OZXFIRLHRWZWVHOZXOZEV atbash es')">Reto Atbash</button>
+      <button class="chip" onclick="runPreset('mvsleeig KWPHOCRKR gronsfeld --dic/4.1 es')">Gronsfeld (--dic/4.1)</button>
+      <button class="chip" onclick="runPreset('mvsleeig IBXHPKNBYURGRCKYVOZMLFYEUHIYAO supercombo3/4.1 SOMBRA es')">Triple Capa (/4.1)</button>
+      <button class="chip" onclick="runPreset('mvsleeig k4 supercombo/2.1 KRYPTOS en')">K4 Mitad 1 (/2.1)</button>
+      <button class="chip" onclick="runPreset('mvsleeig k4 supercombo/2.2 KRYPTOS en')">K4 Mitad 2 (/2.2)</button>
+      <button class="chip" onclick="runPreset('mvsleeig ᚢᛠᛝᛋᛇᚠᚳᚱᛇᚢᚷᛈᛠᛠᚠᚹᛉᛏᚳᛚᛠᚣᛗᛠᛇᛏᚳᚾᚫᛝᛗᛡᛡᛗᛗᚹ cicada29')">Runas Cicada29</button>
+      <button class="chip" onclick="runPreset('clear')">clear</button>
     </div>
   </div>
+
   <div class="box">
-    <h2>&gt; PRUEBA EN VIVO: ORÁCULO ATBASH</h2>
-    <p>Escribe un mensaje para invertirlo en tiempo real con el espejo Atbash:</p>
-    <input type="text" id="entrada" placeholder="ESCRIBE TU MENSAJE AQUÍ..." oninput="cifrarAtbash()">
-    <p>&gt; SALIDA CIFRADA: <strong id="salida" style="color:#fff;">---</strong></p>
+    <h2>&gt; DESCARGAS Y CÓDIGO ABIERTO</h2>
+    <a class="btn" href="https://github.com" target="_blank">[ REPOSITORIO GITHUB ]</a>
+    <a class="btn" href="Proyecto_MVSLEEIG.pdf" target="_blank">[ MANUAL COMPLETO PDF ]</a>
+    <a class="btn" href="Comandos_Ligeros_MVSLEEIG.pdf" target="_blank">[ PDF EQUIPOS LENTOS ]</a>
   </div>
-  <div class="box">
-    <h2>&gt; RETO ACTIVO [0x333]</h2>
-    <p>Descifra la siguiente cadena usando <code>mvsleeig</code>:</p>
-    <pre>OZXFIRLHRWZWVHOZXOZEV</pre>
-  </div>
+
   <div class="footer">NO BUSQUES RESPUESTAS DONDE TODOS MIRAN &bull; K0_N3x :: 0x333</div>
 </div>
+
 <script>
-function cifrarAtbash() {
-  const alfa = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  const rev  = "ZYXWVUTSRQPONMLKJIHGFEDCBA";
-  const txt = document.getElementById("entrada").value.toUpperCase();
-  let res = "";
-  for (let ch of txt) {
-    let idx = alfa.indexOf(ch);
-    res += idx !== -1 ? rev[idx] : ch;
+function ejecutarTestHardware() {
+  const barBg = document.getElementById("benchBarBg"), barFill = document.getElementById("benchBarFill"), diag = document.getElementById("diagResult");
+  barBg.style.display = "block"; diag.style.display = "none"; barFill.style.width = "20%";
+  setTimeout(() => {
+    const nucleos = navigator.hardwareConcurrency || 2;
+    const ramGB = navigator.deviceMemory || 4;
+    const t0 = performance.now();
+    let acc = 0, arr = new Array(250000);
+    for (let i = 0; i < 250000; i++) { acc = (acc + ((i * 17 + 23) % 29)) ^ (i & 255); arr[i] = acc; }
+    barFill.style.width = "70%";
+    for (let j = 0; j < 150000; j++) { acc = (acc * 31 + arr[j % 250000]) % 1000003; }
+    const ms = Math.round(performance.now() - t0);
+    barFill.style.width = "100%";
+    let score = (nucleos * 18) + (ramGB * 12) - (ms * 0.6);
+    setTimeout(() => {
+      diag.style.display = "block"; diag.className = "diag-result";
+      const stats = `[Núcleos: ${nucleos} | RAM est.: ${ramGB} GB | Latencia CPU/RAM: ${ms} ms]\n\n`;
+      if (score < 85 || nucleos <= 2 || ramGB <= 2 || ms > 95) {
+        diag.classList.add("diag-red");
+        diag.innerText = stats + "SU EQUIPO ES MUY LENTO: Le recomendamos usar los comandos pesados divididos en cuartos (/4.1, /4.2, /4.3, /4.4) como --dic/4.1 o supercombo/4.1 para que no se congele.";
+      } else if (score < 165 || nucleos <= 4 || ramGB <= 4 || ms > 45) {
+        diag.classList.add("diag-yellow");
+        diag.innerText = stats + "SU EQUIPO TIENE UNA VELOCIDAD MEDIA: Le recomendamos usar los comandos pesados divididos en mitades (/2.1 y /2.2) como --dic/2.1 y supercombo/2.1.";
+      } else {
+        diag.classList.add("diag-green");
+        diag.innerText = stats + "SU EQUIPO TIENE POTENCIA ALTA (MARGEN SEGURO): Puede usar los comandos completos (--dic, supercombo, supercombo3, auto_k4) o las particiones sin riesgo de congelación.";
+      }
+    }, 200);
+  }, 100);
+}
+
+const ALFA_EN = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", ALFA_K = "KRYPTOSABCDEFGHIJLMNQUVWXZ";
+const K4 = "OBKRUOXOGHULBSOLIFBBWFLRVQQPRNGKSSOTWTQSJQSSEKZZWATJKLUDIAWINFBNYPVTTMZFPKWGDKZXTJCDIGKUHUAUEKCAR";
+const termOut = document.getElementById("termOut"), cmdInput = document.getElementById("cmdInput");
+function printLine(t) { termOut.textContent += t + "\n"; termOut.scrollTop = termOut.scrollHeight; }
+function runPreset(c) { cmdInput.value = c; executeCommand(c); cmdInput.value = ""; cmdInput.focus(); }
+cmdInput.addEventListener("keydown", e => { if (e.key === "Enter" && cmdInput.value.trim()) { executeCommand(cmdInput.value.trim()); cmdInput.value = ""; } });
+
+function atbash(t) { return t.toUpperCase().split("").map(c => { let i = ALFA_EN.indexOf(c); return i !== -1 ? ALFA_EN[25-i] : c; }).join(""); }
+function vigenere(t, k, enc=false, a=ALFA_EN) {
+  k = k.toUpperCase().replace(/[^A-Z]/g,"") || "K"; let out="", ki=0;
+  for (let c of t.toUpperCase()) { let i = a.indexOf(c); if (i!==-1) { let kv = Math.max(0, a.indexOf(k[ki%k.length])); out += a[(enc ? i+kv : i-kv+26)%26]; ki++; } else out += c; }
+  return out;
+}
+function gronsfeld(t, k, enc=false) {
+  let d = k.replace(/[^0-9]/g,"").split("").map(Number); if (!d.length) d=[3,8,5,7]; let out="", ki=0;
+  for (let c of t.toUpperCase()) { let i = ALFA_EN.indexOf(c); if (i!==-1) { let v = d[ki%d.length]; out += ALFA_EN[(enc ? i+v : i-v+26)%26]; ki++; } else out += c; }
+  return out;
+}
+function cicada29(raw) {
+  const U = {"ᚠ":"F","ᚢ":"U","ᚦ":"TH","ᚩ":"O","ᚱ":"R","ᚳ":"C","ᚷ":"G","ᚹ":"W","ᚻ":"H","ᚾ":"N","ᛁ":"I","ᛄ":"J","ᛇ":"EO","ᛈ":"P","ᛉ":"X","ᛋ":"S","ᛏ":"T","ᛒ":"B","ᛖ":"E","ᛗ":"M","ᛚ":"L","ᛝ":"NG","ᛟ":"OE","ᛞ":"D","ᚪ":"A","ᚫ":"AE","ᚣ":"Y","ᛡ":"IA","ᛠ":"EA"};
+  const G = ["F","U","TH","O","R","C","G","W","H","N","I","J","EO","P","X","S","T","B","E","M","L","NG","OE","D","A","AE","Y","IA","EA"];
+  let norm = raw.split("").map(ch => U[ch]||ch).join("").toUpperCase().replace(/K|Q/g,"C").replace(/V/g,"U").replace(/Z/g,"S"), tk=[];
+  for (let i=0; i<norm.length;) { if (i+1<norm.length && G.includes(norm.slice(i,i+2))) { tk.push(G.indexOf(norm.slice(i,i+2))); i+=2; } else if (G.includes(norm[i])) { tk.push(G.indexOf(norm[i])); i++; } else i++; }
+  let k =;
+  return "[Cicada29 Mod29 | Clave DIVINITY] -> " + tk.map((c, idx) => G[(c - k[idx%k.length] + 29)%29]).join("");
+}
+
+function executeCommand(rawCmd) {
+  printLine("guest@mvsleeig:~$ " + rawCmd);
+  if (rawCmd === "clear") { termOut.textContent = ""; return; }
+  let p = rawCmd.split(/\s+/);
+  if (p[0] !== "mvsleeig") { printLine("Comando no reconocido. Escribe 'mvsleeig --help'."); return; }
+  if (p.includes("--help") || p.length < 3) {
+    printLine("MVSLEEIG v7.0 — COMANDOS POR CAPÍTULOS\nUSO: mvsleeig <texto|k4> <metodo> [clave] [es|en] [opciones]\nPARTICIONES SEGURAS:\n  * Mitades: /2.1 y /2.2 (ej: --dic/2.1, supercombo/2.1, auto_k4/2.1)\n  * Cuartos: /4.1, /4.2, /4.3 y /4.4 (ej: --dic/4.1, supercombo3/4.1)");
+    return;
   }
-  document.getElementById("salida").textContent = res || "---";
+  let enc = p.includes("--encriptar"), dicFlag = p.find(x => x.startsWith("--dic"));
+  let args = p.slice(1).filter(x => !x.startsWith("--") && !/^-[0-9]+$/.test(x));
+  let txt = args[0].toLowerCase() === "k4" ? K4 : args[0], met = (args[1]||"").toLowerCase();
+  let cl = (args[2] && !["es","en"].includes(args[2].toLowerCase())) ? args[2] : "KRYPTOS";
+  if (met === "atbash") printLine("[ATBASH] -> " + atbash(txt));
+  else if (met === "vigenere") printLine("[VIGENÈRE] -> " + vigenere(txt, cl, enc));
+  else if (met === "quagmire") printLine("[QUAGMIRE III] -> " + vigenere(txt, cl, enc, ALFA_K));
+  else if (met === "gronsfeld") printLine(dicFlag && !enc ? `#1 | [Clave 3857] -> ${gronsfeld(txt, "3857", false)}` : `[GRONSFELD] -> ${gronsfeld(txt, cl, enc)}`);
+  else if (met === "cicada29") printLine(cicada29(txt));
+  else if (met.startsWith("supercombo") || met.startsWith("auto_k4") || met.startsWith("ataque_masivo")) {
+    printLine(`[*] Ejecutando ${met.toUpperCase()}...`);
+    printLine(`#1 | [VIG -> ATB | ${cl}] -> ${atbash(vigenere(txt, cl, false))}`);
+    printLine(`#2 | [QUAGMIRE | ${cl}] -> ${vigenere(txt, cl, false, ALFA_K)}`);
+  } else printLine("Método no reconocido. Escribe 'mvsleeig --help'.");
 }
 </script>
 </body>

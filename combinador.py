@@ -1,3 +1,16 @@
+
+def particionar_lista(items, part_spec):
+    if not part_spec:
+        return items
+    n = len(items)
+    if part_spec in ("2", "2.1"): return items[:n//2]
+    if part_spec == "2.2": return items[n//2:]
+    if part_spec in ("4", "4.1"): return items[:n//4]
+    if part_spec == "4.2": return items[n//4:n//2]
+    if part_spec == "4.3": return items[n//2:(3*n)//4]
+    if part_spec == "4.4": return items[(3*n)//4:]
+    return items
+
 import itertools
 import os
 import sys
@@ -66,15 +79,19 @@ def _procesar_lote_claves(lote_claves):
     hallazgos = []
     nombres = list(_G_HERR.keys())
     rutas_2 = []
-    if _G_METODO == "supercombo":
+    if _G_METODO.startswith("supercombo") and not _G_METODO.startswith("supercombo3"):
         for largo in (1, 2):
             rutas_2.extend(itertools.permutations(nombres, largo))
-    elif _G_METODO == "supercombo3":
+        if "/" in _G_METODO:
+            rutas_2 = particionar_lista(rutas_2, _G_METODO.split("/", 1)[1])
+    elif _G_METODO.startswith("supercombo3"):
         sub = [k for k in ["ENIGMA", "PORTA", "BIFID", "VIG", "TRAN", "PLAY"] if k in nombres]
         rutas_2.extend(itertools.permutations(sub, 3))
+        if "/" in _G_METODO:
+            rutas_2 = particionar_lista(rutas_2, _G_METODO.split("/", 1)[1])
 
     for clave in lote_claves:
-        if _G_METODO in ("supercombo", "supercombo3"):
+        if _G_METODO.startswith("supercombo"):
             for ruta in rutas_2:
                 txt = _G_TEXTO
                 for paso in ruta:
@@ -94,7 +111,7 @@ def _procesar_lote_claves(lote_claves):
 def ejecutar_ataque_diccionario(texto, metodo, alfabeto, herramientas, puntuar_fn, idioma):
     import time
     dicc_completo = cargar_diccionario(min_len=3, idioma=idioma)
-    claves_candidatas = [p for p in dicc_completo if 4 <= len(p) <= 10 and all(c in alfabeto for c in p)]
+    claves_candidatas = particionar_lista([p for p in dicc_completo if 4 <= len(p) <= 10 and all(c in alfabeto for c in p)], part_spec)
     dicc_deteccion = cargar_diccionario(min_len=4, idioma=idioma)
     
     nucleos = mp.cpu_count()
@@ -134,7 +151,7 @@ def ejecutar_325_rutas(texto, clave, alfabeto, herramientas, puntuar_fn, idioma,
 
 def ejecutar_ataque_masivo(texto, alfabeto, herramientas, puntuar_fn, idioma):
     import time
-    claves = cargar_claves()
+    claves = particionar_lista(cargar_claves(), part_spec)
     diccionario = cargar_diccionario(min_len=4, idioma=idioma)
     todos_resultados = []
     t0 = time.time()
@@ -362,10 +379,10 @@ def _procesar_lote_cicada29(lote_claves):
                 hallazgos.append((sc, desc, f"Cicada29 [{cl}] ({etiqueta_m})", pals))
     return hallazgos
 
-def ejecutar_cicada29_dic(texto, puntuar_fn):
+def ejecutar_cicada29_dic(texto, puntuar_fn, part_spec=None):
     import time
     dicc_completo = cargar_diccionario(min_len=3, idioma="en")
-    claves_candidatas = [p for p in dicc_completo if 4 <= len(p) <= 10 and p.isalpha()]
+    claves_candidatas = particionar_lista([p for p in dicc_completo if 4 <= len(p) <= 10 and p.isalpha()], part_spec)
     dicc_deteccion = cargar_diccionario(min_len=4, idioma="en")
     tokens_c = tokenizar_gematria(texto)
 
