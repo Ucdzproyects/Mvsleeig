@@ -186,7 +186,7 @@ function vigenere(t, k, enc, a) {
 
 function gronsfeld(t, k, enc) {
   var d = k.replace(/[^0-9]/g, "").split("").map(Number);
-  if (!d.length) d =;
+  if (!d.length) d = new Array(3, 8, 5, 7);
   var out = "", ki = 0;
   for (var idx = 0; idx < t.length; idx++) {
     var c = t[idx].toUpperCase(), i = ALFA_EN.indexOf(c);
@@ -209,7 +209,7 @@ function cicada29(raw) {
     else if (G.indexOf(norm[i]) !== -1) { tk.push(G.indexOf(norm[i])); i++; }
     else i++;
   }
-  var k =;
+  var k = new Array(23, 10, 1, 10, 9, 10, 16, 26);
   return "[Cicada29 Mod29 | Clave DIVINITY] -> " + tk.map(function(c, idx) { return G[(c - k[idx % k.length] + 29) % 29]; }).join("");
 }
 
