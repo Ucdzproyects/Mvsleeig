@@ -296,15 +296,20 @@ def tokenizar_gematria(texto):
             i += 1
     return tokens
 
-def _vig_mod29(tokens_c, tokens_k, autokey=False):
+def _vig_mod29(tokens_c, tokens_k, autokey=False, f_skip=False):
     res = []
     clave_din = list(tokens_k)
-    for i, c in enumerate(tokens_c):
-        k = clave_din[i] if autokey else clave_din[i % len(clave_din)]
+    idx_k = 0
+    for c in tokens_c:
+        if f_skip and c == 0:
+            res.append(GEMATRIA_RUNAS[0])
+            continue
+        k = clave_din[idx_k] if autokey else clave_din[idx_k % len(clave_din)]
         claro_idx = (c - k) % 29
         res.append(GEMATRIA_RUNAS[claro_idx])
         if autokey:
             clave_din.append(claro_idx)
+        idx_k += 1
     return "".join(res)
 
 def ejecutar_cicada29(texto, puntuar_fn):
@@ -323,8 +328,14 @@ def ejecutar_cicada29(texto, puntuar_fn):
         tk = tokenizar_gematria(cl)
         if not tk:
             continue
-        for modo_ak, nombre_m in [(False, "Vigenere Mod29"), (True, "Autokey Mod29")]:
-            desc = _vig_mod29(tokens_c, tk, autokey=modo_ak)
+        modos = [
+            (False, False, "Vigenere Mod29"),
+            (False, True,  "Vigenere Mod29 + F-Skip"),
+            (True,  False, "Autokey Mod29"),
+            (True,  True,  "Autokey Mod29 + F-Skip")
+        ]
+        for modo_ak, usar_fskip, nombre_m in modos:
+            desc = _vig_mod29(tokens_c, tk, autokey=modo_ak, f_skip=usar_fskip)
             pals = detectar_palabras(desc, dicc, min_len=4)
             sc = round(puntuar_fn(desc, "en") + sum(len(p) ** 2 for p in pals), 2)
             resultados.append((sc, desc, f"Cicada29 [{cl}] ({nombre_m})", pals))
