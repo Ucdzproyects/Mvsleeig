@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MVSLEEIG v8.6 // K0_N3x :: 0x333</title>
+<title>MVSLEEIG v8.7 // K0_N3x :: 0x333</title>
 <style>
   body { background:#050505; color:#00ff41; font-family:"Courier New",monospace; margin:0; padding:18px; line-height:1.5; }
   .container { max-width:980px; margin:0 auto; border:1px solid #00ff41; padding:22px; background:#0a0a0a; box-shadow:0 0 25px rgba(0,255,65,0.15); }
@@ -170,7 +170,7 @@
 <body>
 <div class="container">
   <div class="runes">ᚠ ᚢ ᚦ ᚩ ᚱ ᚳ ᚷ ᚹ ᚻ ᚾ ᛁ ᛄ ᛇ ᛈ ᛉ ᛋ ᛏ ᛒ ᛖ ᛗ ᛚ ᛝ ᛟ ᛞ ᚪ ᚫ ᚣ ᛡ ᛠ</div>
-  <h1>[ MVSLEEIG v8.6 — TERMINAL UNIVERSAL ]</h1>
+  <h1>[ MVSLEEIG v8.7 — TERMINAL UNIVERSAL ]</h1>
   <div class="subtitle">SISTEMA POR CAPÍTULOS MULTIPLATAFORMA &bull; FIRMA: K0_N3x :: 0x333</div>
 
   <div class="neon-warning">
@@ -190,7 +190,7 @@
   </div>
   <div class="box">
     <h2>&gt; CONSOLA WEB INTERACTIVA MVSLEEIG (WINDOWS / ANDROID / iOS / MAC / LINUX)</h2>
-    <div class="terminal" id="termOut">MVSLEEIG Web Shell v8.6 [Modo Universal por Capítulos]
+    <div class="terminal" id="termOut">MVSLEEIG Web Shell v8.7 [Modo Universal por Capítulos]
 Escribe 'mvsleeig --help' o pulsa un botón rápido abajo.
 -----------------------------------------------------------------------------------------------
 </div>
@@ -415,7 +415,7 @@ function runPreset(c) { cmdInput.value = c; executeCommand(c); cmdInput.value = 
 cmdInput.addEventListener("keydown", function(e) { if (e.key === "Enter" && cmdInput.value.trim()) { executeCommand(cmdInput.value.trim()); cmdInput.value = ""; } });
 
 async function sincronizarGitHub() {
-  termOut.textContent = "MVSLEEIG Web Shell v8.6 [Sincronizado con Ucdzproyects/Mvsleeig]\n[*] Descargando diccionarios reales (ES / EN) desde GitHub...\n";
+  termOut.textContent = "MVSLEEIG Web Shell v8.7 [Sincronizado con Ucdzproyects/Mvsleeig]\n[*] Descargando diccionarios reales (ES / EN) desde GitHub...\n";
   try {
     var resps = await Promise.all([fetch("./claves.txt?t=" + Date.now()), fetch("./dic_es.txt?t=" + Date.now()), fetch("./dic_en.txt?t=" + Date.now())]);
     if (resps[0].ok) {
@@ -424,8 +424,8 @@ async function sincronizarGitHub() {
     }
     if (resps[1].ok) { DICC_ES = (await resps[1].text()).split(/\r?\n/).filter(Boolean); SET_ES_ALL = new Set(DICC_ES); }
     if (resps[2].ok) { DICC_EN = Array.from(new Set(CLAVES_HISTORICAS.concat((await resps[2].text()).split(/\r?\n/).filter(Boolean)))); SET_EN_ALL = new Set(DICC_EN); }
-    printLine("[OK] Conectado a GitHub (v8.6) -> ES: " + DICC_ES.length + " claves | EN: " + DICC_EN.length + " claves.\nEscribe 'mvsleeig --help' o usa --dic, --dic/2.1, --dic/4.1 con -5.\n-----------------------------------------------------------------------------------------------");
-  } catch (e) { printLine("[OK] Motor Web MVSLEEIG v8.6 listo.\n-----------------------------------------------------------------------------------------------"); }
+    printLine("[OK] Conectado a GitHub (v8.7) -> ES: " + DICC_ES.length + " claves | EN: " + DICC_EN.length + " claves.\nEscribe 'mvsleeig --help' o usa --dic, --dic/2.1, --dic/4.1 con -5.\n-----------------------------------------------------------------------------------------------");
+  } catch (e) { printLine("[OK] Motor Web MVSLEEIG v8.7 listo.\n-----------------------------------------------------------------------------------------------"); }
 }
 
 function atbash(t) { return t.toUpperCase().split("").map(function(c) { var i = ALFA_EN.indexOf(c); return i !== -1 ? ALFA_EN[25 - i] : c; }).join(""); }
@@ -478,11 +478,23 @@ function enigmaWeb(t, k) {
 }
 function cicada29(raw) {
   var U = {"ᚠ":"F","ᚢ":"U","ᚦ":"TH","ᚩ":"O","ᚱ":"R","ᚳ":"C","ᚷ":"G","ᚹ":"W","ᚻ":"H","ᚾ":"N","ᛁ":"I","ᛄ":"J","ᛇ":"EO","ᛈ":"P","ᛉ":"X","ᛋ":"S","ᛏ":"T","ᛒ":"B","ᛖ":"E","ᛗ":"M","ᛚ":"L","ᛝ":"NG","ᛟ":"OE","ᛞ":"D","ᚪ":"A","ᚫ":"AE","ᚣ":"Y","ᛡ":"IA","ᛠ":"EA"};
-  var G = new Array("F","U","TH","O","R","C","G","W","H","N","I","J","EO","P","X","S","T","B","E","M","L","NG","OE","D","A","AE","Y","IA","EA");
-  var norm = raw.split("").map(function(ch) { return U[ch] || ch; }).join("").toUpperCase().replace(/K|Q/g, "C").replace(/V/g, "U").replace(/Z/g, "S"), tk = [];
-  for (var i = 0; i < norm.length;) { if (i + 1 < norm.length && G.indexOf(norm.slice(i, i + 2)) !== -1) { tk.push(G.indexOf(norm.slice(i, i + 2))); i += 2; } else if (G.indexOf(norm[i]) !== -1) { tk.push(G.indexOf(norm[i])); i++; } else i++; }
-  var k = new Array(23, 10, 1, 10, 9, 10, 16, 26);
-  return "[Cicada29 Mod29 | Clave DIVINITY] -> " + tk.map(function(c, idx) { return G[(c - k[idx % k.length] + 29) % 29]; }).join("");
+  var G = ["F","U","TH","O","R","C","G","W","H","N","I","J","EO","P","X","S","T","B","E","M","L","NG","OE","D","A","AE","Y","IA","EA"];
+  var norm = raw.split("").map(function(ch) { return U[ch] || ch; }).join("").toUpperCase().replace(/K|Q/g, "C").replace(/V/g, "U").replace(/Z/g, "S").replace(/IO/g, "IA");
+  var tk = [];
+  for (var i = 0; i < norm.length;) {
+    if (i + 1 < norm.length && G.indexOf(norm.slice(i, i + 2)) !== -1) { tk.push(G.indexOf(norm.slice(i, i + 2))); i += 2; }
+    else if (G.indexOf(norm[i]) !== -1) { tk.push(G.indexOf(norm[i])); i += 1; }
+    else { i += 1; }
+  }
+  var k =; // DIVINITY
+  var normal = "", fskip = "", idxK = 0;
+  for (var j = 0; j < tk.length; j++) {
+    var c = tk[j];
+    normal += G[(c - k[j % k.length] + 29) % 29];
+    if (c === 0) { fskip += "F"; }
+    else { fskip += G[(c - k[idxK % k.length] + 29) % 29]; idxK++; }
+  }
+  return "[Cicada29 Mod29 | DIVINITY] -> " + normal + "\n[Cicada29 + F-Skip | DIVINITY] -> " + fskip;
 }
 function generarRutasWeb(t, k, soloUnaCapa, metBase) {
   var ops = {
@@ -538,7 +550,7 @@ async function executeCommand(rawCmd) {
   p = p.map(function(x) { return x.replace(/^"|"$/g, ""); });
   if (p[0] !== "mvsleeig") { printLine("Comando no reconocido. Escribe 'mvsleeig --help'."); return; }
   if (p.indexOf("--help") !== -1 || p.indexOf("-h") !== -1 || p.length < 3) {
-    printLine("MVSLEEIG v8.6 — MANUAL WEB UNIVERSAL\nUSO: mvsleeig <texto|k4> <metodo> [clave] [es|en] [-cantidad] [opciones]\nMETODOS: atbash, cesar, vigenere, quagmire, transposicion, enigma, gronsfeld, polibio, cicada29, supercombo, auto_k4\nOPCIONES: --encriptar, --dic, --dic/2.1..2.2, --dic/4.1..4.4, --help");
+    printLine("MVSLEEIG v8.7 — MANUAL WEB UNIVERSAL\nUSO: mvsleeig <texto|k4> <metodo> [clave] [es|en] [-cantidad] [opciones]\nMETODOS: atbash, cesar, vigenere, quagmire, transposicion, enigma, gronsfeld, polibio, cicada29, supercombo, auto_k4\nOPCIONES: --encriptar, --dic, --dic/2.1..2.2, --dic/4.1..4.4, --help");
     return;
   }
   var enc = p.indexOf("--encriptar") !== -1, dicFlag = p.find(function(x) { return x === "--dic" || x.indexOf("--dic/") === 0; });
